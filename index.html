@@ -306,6 +306,19 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .stock-input{width:70px;padding:6px 8px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;color:var(--txt);font-family:inherit;font-size:14px;text-align:center;outline:none}
 .stock-input:focus{border-color:var(--acc)}
 .stock-row.stock-out .stock-flavor{color:var(--err);text-decoration:line-through}
+.product-admin-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.product-admin-btn{background:var(--grad);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:12px}
+.product-admin-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+.product-admin-thumb{width:58px;height:58px;object-fit:cover;border-radius:8px;background:var(--bg2);flex-shrink:0}
+.product-admin-meta{flex:1;min-width:0;font-size:12px}.product-admin-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.product-admin-actions{display:flex;gap:6px;flex-shrink:0}.product-admin-actions button{padding:7px 9px;border-radius:7px;background:var(--bg2);color:var(--txt);font-size:11px;border:1px solid var(--bd)}
+.product-form{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.product-form label{display:block;font-size:11px;color:var(--mut);margin:10px 0 5px}
+.product-form input,.product-form textarea,.product-form select{width:100%;padding:11px;background:var(--bg2);border:1px solid var(--bd);border-radius:9px;color:var(--txt);font:13px Inter,sans-serif;outline:none}
+.product-form textarea{min-height:75px;resize:vertical}.product-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-form .form-actions{display:flex;gap:8px;margin-top:14px}.product-form .form-actions button{flex:1;padding:11px;border-radius:9px;font-weight:700}
+.product-form .save-product{background:var(--grad);color:white}.product-form .cancel-product{background:var(--bg2);color:var(--mut);border:1px solid var(--bd)}
+@media(max-width:420px){.product-admin-item{align-items:flex-start}.product-admin-actions{flex-direction:column}.product-form .form-grid{grid-template-columns:1fr}}
 
 .toast{position:fixed;bottom:calc(20px + var(--sb));left:50%;transform:translate(-50%,120px);background:var(--grad);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:13px;z-index:500;transition:transform .35s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 15px 40px -10px rgba(255,77,210,.5);pointer-events:none}
 .toast.show{transform:translate(-50%,0)}
@@ -514,6 +527,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   <div class="admin-tabs">
     <button class="admin-tab active" data-atab="orders" onclick="switchAdminTab('orders')">📋 Заказы</button>
     <button class="admin-tab" data-atab="stock" onclick="switchAdminTab('stock')">📦 Склад</button>
+    <button class="admin-tab" data-atab="products" onclick="switchAdminTab('products')">🛍️ Товары</button>
   </div>
   <div class="profile-content" id="adminContent" style="padding:20px"></div>
 </aside>
@@ -580,7 +594,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {min:49,icon:'🔱',name:'Легенда зоны',color:'#ffd700'},{min:50,icon:'👑',name:'ВОРОВСКОЙ БОГ',color:'#ff0000'}
   ];
 
-  const P = [
+  let P = [
     {id:607,name:"📱 VAPORESSO XROS 6 MINI",price:60,cat:"pod",brand:"vaporesso",isNew:true,isFeatured:true,flavors:["Plume pink","Plume white","Plume blue","Jelly orange","Jelly blue","Jelly green"],desc:"Под-система"},
     {id:612,name:"📱 VAPORESSO XROS 6",price:80,cat:"pod",brand:"vaporesso",isNew:true,flavors:["Dreamy pink","Silk green","Slate black"],desc:"Под-система"},
     {id:1,name:"💀 D.L.T.A ☠️",price:16,cat:"snus",brand:"D.L.T.A",flavors:["Adrenaline RUSH PEPSI 💙⚡","Adrenaline RUSH LIMITED EDITION ICE EFFECT 🔳🧊","Adrenaline RUSH 🤩⚡","Adrenaline VITAMIN POWER 🙃💪"],desc:"Снюс, 150 мг"},
@@ -698,6 +712,8 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   let currentUserData = null;
   let stockCache = {};
   let adminTab = 'orders';
+  let editingProductId = null;
+  let productsTableEmpty = false;
 
   function initSupabase(cb){
     let n = 0;
@@ -763,6 +779,147 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     }
     return total;
   }
+  // Каталог загружается из Supabase. Если таблица ещё не создана, остаётся встроенный каталог.
+  async function loadProducts(){
+    if (!supabase) return;
+    try {
+      const { data, error } = await supabase.from('products').select('*').order('id', { ascending:true });
+      if (error) throw error;
+      if (!Array.isArray(data)) return;
+      productsTableEmpty = data.length === 0;
+      if (data.length === 0) return; // До первой миграции сохраняем старый каталог в коде.
+      P = data.map(row => ({
+        id:Number(row.id), name:row.name||'', price:Number(row.price)||0,
+        oldPrice:row.old_price == null ? null : Number(row.old_price),
+        cat:row.cat||'pod', brand:row.brand||'', desc:row.description||'',
+        flavors:Array.isArray(row.flavors) ? row.flavors : [],
+        isNew:!!row.is_new, isFeatured:!!row.is_featured, isSale:!!row.is_sale,
+        image_url:row.image_url||''
+      }));
+      console.log('[products] загружено:', P.length);
+    } catch(e){ console.warn('[products] таблица недоступна, используется локальный каталог:', e.message); }
+  }
+
+  function escapeProductText(value){
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
+  function editProduct(id){
+    const product = id == null ? null : P.find(x => Number(x.id) === Number(id));
+    editingProductId = product ? Number(product.id) : null;
+    const form = $('productEditor'); if (!form) return;
+    form.classList.remove('hidden');
+    $('productFormTitle').textContent = product ? 'Редактировать товар' : 'Новый товар';
+    $('productName').value = product?.name || '';
+    $('productPrice').value = product?.price ?? '';
+    $('productOldPrice').value = product?.oldPrice ?? '';
+    $('productCat').value = product?.cat || 'pod';
+    $('productBrand').value = product?.brand || '';
+    $('productDesc').value = product?.desc || '';
+    $('productFlavors').value = (product?.flavors || []).join('\n');
+    $('productNew').checked = !!product?.isNew;
+    $('productFeatured').checked = !!product?.isFeatured;
+    $('productSale').checked = !!product?.isSale;
+    $('productImage').value = '';
+    form.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function closeProductEditor(){ $('productEditor')?.classList.add('hidden'); editingProductId = null; }
+
+  async function saveProduct(event){
+    event?.preventDefault();
+    if (!supabase) return showToast('Supabase не подключён', true);
+    if (!ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
+    const name = $('productName').value.trim();
+    const price = Number($('productPrice').value);
+    if (!name || !Number.isFinite(price) || price < 0) return showToast('Укажи название и корректную цену', true);
+    const id = editingProductId || Date.now();
+    let imageUrl = P.find(x => Number(x.id) === Number(id))?.image_url || '';
+    const file = $('productImage').files?.[0];
+    try {
+      let imagePayload = null;
+      if (file){
+        if (!file.type.startsWith('image/')) throw new Error('Можно загружать только изображения');
+        if (file.size > 8 * 1024 * 1024) throw new Error('Изображение должно быть меньше 8 МБ');
+        imagePayload = { name:file.name, type:file.type, data:await new Promise((resolve,reject)=>{ const reader=new FileReader(); reader.onload=()=>resolve(String(reader.result).split(',')[1]||''); reader.onerror=()=>reject(new Error('Не удалось прочитать изображение')); reader.readAsDataURL(file); }) };
+      }
+      const row = {
+        id, name, price,
+        old_price:$('productOldPrice').value.trim() === '' ? null : Number($('productOldPrice').value),
+        cat:$('productCat').value.trim() || 'pod', brand:$('productBrand').value.trim(),
+        description:$('productDesc').value.trim(),
+        flavors:$('productFlavors').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),
+        is_new:$('productNew').checked, is_featured:$('productFeatured').checked,
+        is_sale:$('productSale').checked, image_url:imageUrl
+      };
+      const { data:result, error } = await supabase.functions.invoke('admin-products', {
+        body:{ action:'save', init_data:tg?.initData || '', product:row, image:imagePayload }
+      });
+      if (error) throw error;
+      if (result?.error) throw new Error(result.error);
+      await loadProducts(); renderProducts(); renderProductAdmin(); showToast('Товар сохранён ✓');
+    } catch(e){ showToast('Не удалось сохранить: ' + (e.message || 'ошибка Supabase'), true); }
+  }
+
+  async function deleteProduct(id){
+    if (!supabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
+    if (!confirm('Удалить этот товар?')) return;
+    try {
+      const { data:result, error } = await supabase.functions.invoke('admin-products', {
+        body:{ action:'delete', init_data:tg?.initData || '', id:Number(id) }
+      });
+      if (error) throw error;
+      if (result?.error) throw new Error(result.error);
+      await loadProducts(); renderProducts(); renderProductAdmin(); showToast('Товар удалён');
+    } catch(e){ showToast('Ошибка удаления: ' + e.message, true); }
+  }
+
+  async function migrateOldProducts(){
+    if (!supabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
+    if (!confirm('Перенести текущие товары из кода в базу? Это нужно сделать один раз после настройки таблицы.')) return;
+    try {
+      const products = P.map(p => ({
+        id:Number(p.id), name:p.name, price:Number(p.price)||0, old_price:p.oldPrice ?? null,
+        cat:p.cat||'pod', brand:p.brand||'', description:p.desc||'', flavors:p.flavors||[],
+        is_new:!!p.isNew, is_featured:!!p.isFeatured, is_sale:!!p.isSale, image_url:p.image_url||''
+      }));
+      const { data, error } = await supabase.functions.invoke('admin-products', {
+        body:{action:'seed', init_data:tg?.initData||'', products}
+      });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      await loadProducts(); renderProducts(); renderProductAdmin(); showToast('Старый каталог перенесён ✓');
+    } catch(e){ showToast('Ошибка переноса: '+e.message, true); }
+  }
+
+  async function renderProductAdmin(){
+    const root = $('adminContent');
+    if (!root) return;
+    if (!ADMIN_IDS.includes(Number(user.id))) { root.innerHTML = '<p style="color:var(--err)">Нет доступа</p>'; return; }
+    root.innerHTML = '<p style="text-align:center;color:var(--mut)">Загрузка товаров…</p>';
+    await loadProducts();
+    const items = P.map(p => `<div class="product-admin-item">
+      <img class="product-admin-thumb" src="${escapeProductText(p.image_url || `images/product${p.id}.jpg`)}" onerror="this.style.visibility='hidden'" alt="">
+      <div class="product-admin-meta"><b>${escapeProductText(p.name)}</b><span>${fmt(p.price)} BYN · ${escapeProductText(CAT_NAMES[p.cat] || p.cat || 'Без категории')}</span></div>
+      <div class="product-admin-actions"><button type="button" onclick="editProduct(${Number(p.id)})">Изменить</button><button type="button" onclick="deleteProduct(${Number(p.id)})">Удалить</button></div>
+    </div>`).join('');
+    root.innerHTML = `
+      <div class="product-admin-toolbar"><span style="font-size:12px;color:var(--mut)">Товаров: ${P.length}</span><div style="display:flex;gap:6px;flex-wrap:wrap">${productsTableEmpty ? '<button class="product-admin-btn" type="button" onclick="migrateOldProducts()">Перенести старый каталог</button>' : ''}<button class="product-admin-btn" type="button" onclick="editProduct()">＋ Добавить товар</button></div></div>
+      <form id="productEditor" class="product-form hidden" onsubmit="saveProduct(event)">
+        <b id="productFormTitle">Новый товар</b>
+        <label>Название *</label><input id="productName" required maxlength="120" placeholder="Название товара">
+        <div class="form-grid"><div><label>Цена (BYN) *</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div><label>Старая цена</label><input id="productOldPrice" type="number" min="0" step="0.01"></div></div>
+        <div class="form-grid"><div><label>Категория</label><select id="productCat"><option value="pod">Под-система</option><option value="liquid">Жидкость</option><option value="disposable">Одноразка</option><option value="snus">Снюс</option><option value="kofein">Кофеин</option><option value="consumables">Расходник</option></select></div><div><label>Бренд</label><input id="productBrand" placeholder="Бренд"></div></div>
+        <label>Описание</label><textarea id="productDesc" placeholder="Описание товара"></textarea>
+        <label>Вкусы / варианты (каждый с новой строки)</label><textarea id="productFlavors" placeholder="Вариант 1&#10;Вариант 2"></textarea>
+        <label>Фотография товара (до 8 МБ)</label><input id="productImage" type="file" accept="image/*">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px"><label><input id="productNew" type="checkbox"> Новинка</label><label><input id="productFeatured" type="checkbox"> Хит</label><label><input id="productSale" type="checkbox"> Скидка</label></div>
+        <div class="form-actions"><button class="save-product" type="submit">Сохранить товар</button><button class="cancel-product" type="button" onclick="closeProductEditor()">Отмена</button></div>
+      </form>
+      ${items || '<p style="text-align:center;color:var(--mut);padding:20px">Товаров пока нет</p>'}
+      <p style="font-size:10px;color:var(--mut);line-height:1.5;margin-top:14px">Фотографии загружаются в Supabase Storage, каталог — в таблицу products. Для работы нужны таблица и bucket products.</p>`;
+  }
+
   async function loadStock(){
     if (!supabase) return;
     try {
@@ -953,7 +1110,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
           ${saleBadge}
           <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" aria-label="Избранное">${isFav?'❤️':'🤍'}</button>
           <div class="product-img">
-            <img src="images/product${p.id}.jpg" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
             <div class="ph">${CAT_EMOJI[p.cat]}</div>
           </div>
           <div class="product-cat">${CAT_NAMES[p.cat]}</div>
@@ -1048,6 +1205,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   function openProfile(){ if (!isTG) return showToast('Открой через Telegram', true); closeAll(); renderProfile(); $('profileDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
   function openPromos(){ closeAll(); renderPromos(); $('promosDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
   function openAdmin(){ 
+    if (!ADMIN_IDS.includes(Number(user.id))) { showToast('Нет доступа', true); return; }
     closeAll(); 
     adminTab = 'orders';
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === 'orders'));
@@ -1060,7 +1218,8 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     adminTab = tab;
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
     if (tab === 'orders') renderAdmin();
-    else renderStock();
+    else if (tab === 'stock') renderStock();
+    else if (tab === 'products') renderProductAdmin();
   }
   function closeAll(){ 
     ['cartDrawer','profileDrawer','promosDrawer','adminDrawer'].forEach(id => $(id)?.classList.remove('open')); 
@@ -1531,7 +1690,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     if (totalStock === 0) { showToast('Нет в наличии', true); return; }
 
     const isAdminUser = ADMIN_IDS.includes(user.id);
-    const imgHtml = `<div class="modal-img"><img src="images/product${p.id}.jpg" alt="${p.name}" onerror="this.style.display='none'"><div class="ph" style="position:absolute;inset:0;display:grid;place-items:center;font-size:52px;opacity:.3">${CAT_EMOJI[p.cat]}</div></div>`;
+    const imgHtml = `<div class="modal-img"><img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" onerror="this.style.display='none'"><div class="ph" style="position:absolute;inset:0;display:grid;place-items:center;font-size:52px;opacity:.3">${CAT_EMOJI[p.cat]}</div></div>`;
     const descHtml = p.desc ? `<p style="color:var(--mut);font-size:12px;margin-top:6px;margin-bottom:10px">${p.desc}</p>` : '';
 
     modalPid = p.id;
@@ -1780,6 +1939,11 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   window.cancelOrder = cancelOrder;
   window.shareReferral = shareReferral;
   window.updateStockFromInput = updateStockFromInput;
+  window.editProduct = editProduct;
+  window.closeProductEditor = closeProductEditor;
+  window.saveProduct = saveProduct;
+  window.deleteProduct = deleteProduct;
+  window.migrateOldProducts = migrateOldProducts;
   window.onCashInput = onCashInput;
 
   load();
@@ -1791,6 +1955,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   updateCount();
   updateCartUI();
   initSupabase(async () => {
+    await loadProducts();
     await loadStock();
     await initUserAndReferral();
 
