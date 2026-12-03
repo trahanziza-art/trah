@@ -1,0 +1,2 @@
+[functions.admin-products]
+verify_jwt = false
