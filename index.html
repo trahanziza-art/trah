@@ -559,8 +559,11 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 <script>
 'use strict';
 (function(){
-  const SUPABASE_URL = 'https://efwofvbjxbxtnbmfrrmw.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_rOEsTEHVdHPAQDzEg46GJA_YbhKzeJF';
+  const SUPABASE_URL = 'https://jqrjybptkhspfgbhvalo.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_RDMAZ6lxzNWSShrdgDs0ug_d9nTPAcD';
+  // Временное отдельное подключение: только каталог и управление товарами.
+  const PRODUCTS_SUPABASE_URL = 'https://efwofvbjxbxtnbmfrrmw.supabase.co';
+  const PRODUCTS_SUPABASE_KEY = 'sb_publishable_rOEsTEHVdHPAQDzEg46GJA_YbhKzeJF';
   const MANAGER = 'TrahanZizhka';
   const BOT_USERNAME = 'Newbot22222Got_bot';
   const APP_SHORT_NAME = 'jink';
@@ -710,6 +713,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   window.goToSales = goToSales;
 
   let supabase = null;
+  let productsSupabase = null;
   let currentUserData = null;
   let stockCache = {};
   let adminTab = 'orders';
@@ -720,7 +724,12 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     let n = 0;
     (function loop(){
       if (window.supabase) {
-        try { supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); console.log('[Supabase] ✅ OK'); if (cb) cb(); } catch(e){ console.error('[Supabase]', e); }
+        try {
+          supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+          productsSupabase = window.supabase.createClient(PRODUCTS_SUPABASE_URL, PRODUCTS_SUPABASE_KEY);
+          console.log('[Supabase] основной проект подключён; каталог подключён отдельно');
+          if (cb) cb();
+        } catch(e){ console.error('[Supabase]', e); }
         return;
       }
       if (++n > 50) { console.warn('[Supabase] timeout'); return; }
@@ -782,9 +791,9 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
   // Каталог загружается из Supabase. Если таблица ещё не создана, остаётся встроенный каталог.
   async function loadProducts(){
-    if (!supabase) return;
+    if (!productsSupabase) return;
     try {
-      const { data, error } = await supabase.from('products').select('*').order('id', { ascending:true });
+      const { data, error } = await productsSupabase.from('products').select('*').order('id', { ascending:true });
       if (error) throw error;
       if (!Array.isArray(data)) return;
       productsTableEmpty = data.length === 0;
@@ -829,7 +838,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 
   async function saveProduct(event){
     event?.preventDefault();
-    if (!supabase) return showToast('Supabase не подключён', true);
+    if (!productsSupabase) return showToast('База каталога не подключена', true);
     if (!ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
     const name = $('productName').value.trim();
     const price = Number($('productPrice').value);
@@ -853,7 +862,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         is_new:$('productNew').checked, is_featured:$('productFeatured').checked,
         is_sale:$('productSale').checked, image_url:imageUrl
       };
-      const { data:result, error } = await supabase.functions.invoke('admin-products', {
+      const { data:result, error } = await productsSupabase.functions.invoke('admin-products', {
         body:{ action:'save', init_data:tg?.initData || '', product:row, image:imagePayload }
       });
       if (error) throw error;
@@ -863,10 +872,10 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
 
   async function deleteProduct(id){
-    if (!supabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
+    if (!productsSupabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа или база каталога не подключена', true);
     if (!confirm('Удалить этот товар?')) return;
     try {
-      const { data:result, error } = await supabase.functions.invoke('admin-products', {
+      const { data:result, error } = await productsSupabase.functions.invoke('admin-products', {
         body:{ action:'delete', init_data:tg?.initData || '', id:Number(id) }
       });
       if (error) throw error;
@@ -876,7 +885,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
 
   async function migrateOldProducts(){
-    if (!supabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа', true);
+    if (!productsSupabase || !ADMIN_IDS.includes(Number(user.id))) return showToast('Нет доступа или база каталога не подключена', true);
     if (!confirm('Перенести текущие товары из кода в базу? Это нужно сделать один раз после настройки таблицы.')) return;
     try {
       const products = P.map(p => ({
@@ -884,7 +893,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         cat:p.cat||'pod', brand:p.brand||'', description:p.desc||'', flavors:p.flavors||[],
         is_new:!!p.isNew, is_featured:!!p.isFeatured, is_sale:!!p.isSale, image_url:p.image_url||''
       }));
-      const { data, error } = await supabase.functions.invoke('admin-products', {
+      const { data, error } = await productsSupabase.functions.invoke('admin-products', {
         body:{action:'seed', init_data:tg?.initData||'', products}
       });
       if (error) throw error;
