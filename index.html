@@ -1140,7 +1140,11 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
           ${outBadge}
           ${saleBadge}
           <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" aria-label="Избранное">${isFav?'❤️':'🤍'}</button>
+            <div class="product-img">
+            <img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            
           
+          </div>
           <div class="product-cat">${CAT_NAMES[p.cat]}</div>
           <h3>${p.name}</h3>
           <div class="desc">${p.desc||''}</div>
