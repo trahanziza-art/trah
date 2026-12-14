@@ -777,31 +777,36 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
   window.migrateOldProducts = migrateOldProducts;
 
-  async function renderProductAdmin(){
-    const root = $('adminContent'); if (!root) return;
-    if (!ADMIN_IDS.includes(Number(user.id))) { root.innerHTML = '<p style="color:var(--err)">Нет доступа</p>'; return; }
-    root.innerHTML = '<p style="text-align:center;color:var(--mut)">Загрузка товаров…</p>';
-    await loadProducts();
-    const items = P.map(p => `<div class="product-admin-item">
-      <img class="product-admin-thumb" src="${escapeProductText(p.image_url || `images/product${p.id}.jpg`)}" onerror="this.style.visibility='hidden'" alt="">
-      <div class="product-admin-meta"><b>${escapeProductText(p.name)}</b><span>${fmt(p.price)} BYN · ${escapeProductText(CAT_NAMES[p.cat] || p.cat || 'Без категории')}</span></div>
-      <div class="product-admin-actions"><button type="button" onclick="editProduct(${Number(p.id)})">Изменить</button><button type="button" onclick="deleteProduct(${Number(p.id)})">Удалить</button></div>
-    </div>`).join('');
-    root.innerHTML = `
-      <div class="product-admin-toolbar"><span style="font-size:12px;color:var(--mut)">Товаров: ${P.length}</span><div style="display:flex;gap:6px;flex-wrap:wrap">${productsTableEmpty ? '<button class="product-admin-btn" type="button" onclick="migrateOldProducts()">Перенести старый каталог</button>' : ''}<button class="product-admin-btn" type="button" onclick="editProduct()">＋ Добавить товар</button></div></div>
-      <form id="productEditor" class="product-form hidden" onsubmit="saveProduct(event)">
-        <b id="productFormTitle">Новый товар</b>
-        <label>Название *</label><input id="productName" required maxlength="120" placeholder="Название товара">
-        <div class="form-grid"><div><label>Цена (BYN) *</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div><label>Старая цена</label><input id="productOldPrice" type="number" min="0" step="0.01"></div></div>
-        <div class="form-grid"><div><label>Категория</label><select id="productCat"><option value="pod">Под-система</option><option value="liquid">Жидкость</option><option value="disposable">Одноразка</option><option value="snus">Снюс</option><option value="kofein">Кофеин</option><option value="consumables">Расходник</option><option value="tobacco">Табак</option></select></div><div><label>Бренд</label><input id="productBrand" placeholder="Бренд"></div></div>
-        <label>Описание</label><textarea id="productDesc" placeholder="Описание товара"></textarea>
-        <label>Вкусы / варианты (каждый с новой строки)</label><textarea id="productFlavors" placeholder="Вариант 1&#10;Вариант 2"></textarea>
-        <label>Фотография товара (до 8 МБ)</label><input id="productImage" type="file" accept="image/*">
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px"><label><input id="productNew" type="checkbox"> Новинка</label><label><input id="productFeatured" type="checkbox"> Хит</label><label><input id="productSale" type="checkbox"> Скидка</label></div>
-        <div class="form-actions"><button class="save-product" type="submit">Сохранить товар</button><button class="cancel-product" type="button" onclick="closeProductEditor()">Отмена</button></div>
-      </form>
-      ${items || '<p style="text-align:center;color:var(--mut);padding:20px">Товаров пока нет</p>'}
-      <p style="font-size:10px;color:var(--mut);line-height:1.5;margin-top:14px">Фотографии загружаются в Supabase Storage, каталог — в таблицу products.</p>`;
+    async function renderAdmin(){
+    $('adminContent').innerHTML = '<p style="text-align:center;padding:20px;color:var(--mut)">Загрузка...</p>';
+    if (!supabase) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--err)">Supabase не подключён</p>'; return; }
+    try {
+      const { data, error } = await supabase.from('orders').select('*').order('created_at', { ascending:false });
+      if (error || !data) { $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${error?.message||'Ошибка'}</p>`; return; }
+      if (!data.length) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--mut)">Заказов нет</p>'; return; }
+      const statusLabel = s => s === 'confirmed' ? 'Выполнен' : s === 'cancelled' ? 'Отменён' : 'Новый';
+      $('adminContent').innerHTML = data.map(o => {
+        const actions = [];
+        if (o.status === 'new'){
+          actions.push(`<button class="btn-confirm" onclick="confirmOrder('${o.order_id}')">✓ Подтвердить</button>`);
+          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">✕ Отменить</button>`);
+        } else if (o.status === 'confirmed'){
+          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">↩ Вернуть</button>`);
+        }
+        return `
+        <div class="admin-card">
+          <div class="admin-head">
+            <div><b style="color:var(--acc)">${o.order_id}</b><br><span class="admin-user">@${o.username} (ID: ${o.user_id})</span><br><span class="admin-user">${new Date(o.created_at).toLocaleString('ru-RU')}</span></div>
+            <span class="order-status ${o.status}">${statusLabel(o.status)}</span>
+          </div>
+          <div class="admin-items">${(o.items||[]).map(i => `▪️ ${i.name}${i.flavor?` (${i.flavor})`:''} ×${i.qty}`).join('<br>')}</div>
+          <div class="admin-foot">
+            <span>Итого: ${fmt(o.total)} BYN</span>
+            <div class="admin-actions">${actions.join('')}</div>
+          </div>
+        </div>`;
+      }).join('');
+    } catch(e){ $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${e.message}</p>`; }
   }
 
   async function loadStock(){
