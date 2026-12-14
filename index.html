@@ -57,7 +57,6 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .map-badge{position:absolute;top:12px;left:12px;background:var(--grad);color:#fff;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
 .map-hint{position:absolute;bottom:0;left:0;right:0;background:rgba(13,5,24,0.85);backdrop-filter:blur(4px);color:#fff;text-align:center;padding:10px;font-size:12px;font-weight:600;z-index:2}
 
-/* Новый баннер скидок */
 .sale-banner {
   position: relative;
   display: flex;
@@ -77,22 +76,9 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
   box-shadow: 0 10px 30px -10px rgba(255, 77, 109, 0.6);
   transition: transform 0.2s, box-shadow 0.2s;
 }
-.sale-banner:hover {
-  transform: scale(1.02);
-  box-shadow: 0 15px 40px -10px rgba(255, 77, 109, 0.8);
-}
-.sale-banner::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -100%; width: 50%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  animation: shine 3s infinite;
-}
-@keyframes shine {
-  0% { left: -100%; }
-  20% { left: 200%; }
-  100% { left: 200%; }
-}
+.sale-banner:hover { transform: scale(1.02); box-shadow: 0 15px 40px -10px rgba(255, 77, 109, 0.8); }
+.sale-banner::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shine 3s infinite; }
+@keyframes shine { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
 .sale-banner span { position: relative; z-index: 2; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
 
 .section{max-width:1280px;margin:0 auto;padding:50px 16px;overflow-x:hidden}
@@ -108,39 +94,21 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .product{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;position:relative;overflow:hidden;transition:.3s}
-
-.product.featured {
-  border-color: var(--acc);
-  box-shadow: 0 0 20px rgba(255, 77, 210, 0.3);
-  background: linear-gradient(145deg, var(--card), #2a1048);
-}
-.product.featured::before {
-  content: '🔥 ХИТ';
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: var(--err);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 800;
-  z-index: 3;
-  box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
-}
-
+.product.featured { border-color: var(--acc); box-shadow: 0 0 20px rgba(255, 77, 210, 0.3); background: linear-gradient(145deg, var(--card), #2a1048); }
+.product.featured::before { content: '🔥 ХИТ'; position: absolute; top: 8px; right: 8px; background: var(--err); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; z-index: 3; box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4); }
 .product:hover{transform:translateY(-4px);border-color:rgba(255,77,210,.4)}
 .product.out{opacity:0.55;cursor:not-allowed}
 .product.out:hover{transform:none;border-color:var(--bd)}
-.product-img{aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+/* ИСПРАВЛЕНО: убираем белый фон, делаем аккуратный темный блок под фото */
+.product-img{aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:var(--bg2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .product-img img{width:100%;height:100%;object-fit:contain;padding:4px}
+
 .badge{position:absolute;top:8px;left:8px;z-index:2;padding:4px 9px;border-radius:999px;font-size:9px;font-weight:700;background:var(--grad);color:#fff;text-transform:uppercase}
 .badge.out{background:linear-gradient(135deg,#666,#444);top:auto;bottom:8px;left:8px}
 .product-cat{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
 .product h3{font-size:14px;font-weight:600;margin-bottom:4px;line-height:1.3;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
 .product .desc{display:inline-block;padding:3px 8px;background:rgba(255,77,210,.12);color:var(--acc);font-size:10px;font-weight:700;border-radius:6px;margin-bottom:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.3px}
-
 .product .flavors-info{color:var(--gold);font-size:11px;font-weight:600;margin-bottom:4px}
 .product .stock-info{color:var(--ok);font-size:10px;font-weight:700;margin-bottom:8px}
 .product-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -254,7 +222,7 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .modal.open{display:flex}
 .modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px)}
 .modal-card{position:relative;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;max-width:480px;width:100%;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}
-.modal-img{aspect-ratio:16/10;background:#fff;position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.modal-img{aspect-ratio:16/10;background:var(--bg);position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .modal-img img{width:100%;height:100%;object-fit:contain;padding:10px}
 .modal-body{padding:20px;overflow-y:auto;flex:1}
 .modal-body h3{font-size:22px;margin-bottom:6px;color:var(--acc)}
@@ -323,7 +291,6 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .toast.show{transform:translate(-50%,0)}
 .toast.error{background:var(--err)}
 
-/* ===== Search / Sort ===== */
 .search-bar{display:flex;gap:8px;margin-bottom:14px}
 .search-input{flex:1;padding:12px 16px;background:var(--card);border:1px solid var(--bd);border-radius:12px;color:var(--txt);font-family:inherit;font-size:15px;outline:none;transition:border-color .2s;min-width:0;-webkit-appearance:none;appearance:none}
 .search-input:focus{border-color:var(--acc)}
@@ -333,63 +300,26 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .sort-select:focus{border-color:var(--acc)}
 .products-info{font-size:12px;color:var(--mut);margin-bottom:12px;text-align:center;min-height:18px}
 
-/* ===== Favorite ===== */
 .fav-btn{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(13,5,24,.78);backdrop-filter:blur(4px);color:var(--mut);font-size:15px;display:grid;place-items:center;transition:.2s;border:1px solid var(--bd);line-height:1;padding:0}
 .fav-btn.active{color:var(--acc);background:rgba(255,77,210,.18);border-color:var(--acc)}
 .product.featured .fav-btn{top:38px}
 
-/* ===== Back to top ===== */
 .back-to-top{position:fixed;bottom:calc(24px + var(--sb));right:24px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;font-size:22px;font-weight:800;box-shadow:0 10px 30px -8px rgba(255,77,210,.6);z-index:90;opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .25s,transform .25s;display:grid;place-items:center;line-height:1;padding:0}
 .back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
 .back-to-top:active{transform:scale(.92)}
 
-/* ===== Скидки и акции (усиленные) ===== */
-.product.sale {
-  border-color: #ff4d6d !important;
-  box-shadow: 0 0 20px rgba(255, 77, 109, 0.4) !important;
-  background: linear-gradient(145deg, var(--card), #2a0b15) !important;
-}
-.badge.sale {
-  background: linear-gradient(135deg, #ff4d6d, #ff8c00) !important;
-  top: 8px !important;
-  left: 8px !important;
-  padding: 5px 10px !important;
-  font-size: 11px !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.5px !important;
-  box-shadow: 0 4px 10px rgba(255, 77, 109, 0.5) !important;
-  z-index: 4 !important;
-}
-.product.sale .fav-btn {
-  top: 38px;
-}
-.product.featured.sale::before {
-  content: '🔥 ХИТ';
-}
-.old-price {
-  font-size: 12px;
-  color: var(--mut);
-  text-decoration: line-through;
-  font-weight: 400;
-  margin-right: 6px;
-}
-.price-block {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px;
-  flex: 1;
-}
+.product.sale { border-color: #ff4d6d !important; box-shadow: 0 0 20px rgba(255, 77, 109, 0.4) !important; background: linear-gradient(145deg, var(--card), #2a0b15) !important; }
+.badge.sale { background: linear-gradient(135deg, #ff4d6d, #ff8c00) !important; top: 8px !important; left: 8px !important; padding: 5px 10px !important; font-size: 11px !important; font-weight: 900 !important; letter-spacing: 0.5px !important; box-shadow: 0 4px 10px rgba(255, 77, 109, 0.5) !important; z-index: 4 !important; }
+.product.sale .fav-btn { top: 38px; }
+.product.featured.sale::before { content: '🔥 ХИТ'; }
+.old-price { font-size: 12px; color: var(--mut); text-decoration: line-through; font-weight: 400; margin-right: 6px; }
+.price-block { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; flex: 1; }
 
-/* ===== Touch / perf / a11y ===== */
 button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipulation}
 @media(hover:none){.product:hover{transform:none;border-color:var(--bd)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:28px;gap:22px}
-  .hero-visual{height:380px}
-}
+@media(max-width:900px){ .hero{grid-template-columns:1fr;padding-top:28px;gap:22px} .hero-visual{height:380px} }
 @media(max-width:520px){
   .drawer{width:100%}
   .products{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
@@ -398,7 +328,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   .product .desc{font-size:9px;padding:2px 6px}
   .product .flavors-info{display:none}
   .flavors-list{grid-template-columns:1fr}
-
   #flavorModal{align-items:flex-end;padding:0}
   #flavorModal .modal-card{border-radius:20px 20px 0 0;max-height:88dvh;max-width:100%}
   #flavorModal.open .modal-card{animation:tzSheetUp .25s ease-out}
@@ -442,8 +371,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       </iframe>
       <div class="map-hint">Нажми, чтобы открыть в Яндекс Картах</div>
     </div>
-    
-    <!-- Баннер скидок -->
     <div class="sale-banner" onclick="goToSales()">
       <span>🔥 ГОРЯЧИЕ СКИДКИ 🔥</span>
     </div>
@@ -501,13 +428,11 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   <div class="drawer-head"><h3>🎁 Акции и Скидки</h3><button class="close-btn" onclick="closeAll()">×</button></div>
   <div class="profile-content" style="padding:20px">
     <div class="promo-hero"><h2>Твои бонусы</h2><p>Промокод, лояльность и рефералка — всё здесь</p></div>
-    
     <div class="loyalty-card">
       <div class="loyalty-header"><h3>💎 Лояльность</h3><span id="loyaltyCounter">0 / 10</span></div>
       <div class="progress-bar"><div class="progress-fill" id="loyaltyBar"></div></div>
       <div class="loyalty-hint" id="loyaltyHint">9 заказов → 10-й со скидкой 20%</div>
     </div>
-    
     <div class="promo-input-card">
       <h3>🎟️ Промокод</h3>
       <div class="promo-row" id="promoInputRow">
@@ -517,7 +442,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       <div class="promo-msg" id="promoMsg"></div>
       <div id="activePromoBox" class="hidden"></div>
     </div>
-
     <div id="refBlock"></div>
   </div>
 </aside>
@@ -561,7 +485,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 (function(){
   const SUPABASE_URL = 'https://jqrjybptkhspfgbhvalo.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_RDMAZ6lxzNWSShrdgDs0ug_d9nTPAcD';
-  // Временное отдельное подключение: только каталог и управление товарами.
   const PRODUCTS_SUPABASE_URL = 'https://efwofvbjxbxtnbmfrrmw.supabase.co';
   const PRODUCTS_SUPABASE_KEY = 'sb_publishable_rOEsTEHVdHPAQDzEg46GJA_YbhKzeJF';
   const MANAGER = 'TrahanZizhka';
@@ -615,41 +538,16 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:102,name:"🧪 Bjorn Сон Призрака",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Ледяная клубника личи 🍓🧊","Манго со льдом 🥭🧊","Ананас манго 🍍🥭","Кислое яблоко 🍏","Яблоко персик 🍎🍑"],desc:"30мл"},
     {id:108,name:"🧪 Bjorn Zloy V2.0",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Виноград мармелад маршмеллоу 🍇🍬🍡","Смородина малина яблоко 🫐🍓🍎","Ваниль вишня 🍦🍒","Яблоко виноград 🍎🍇","Мохито 🍋🌿🫧","Ягодный напиток 🫐🍓🥤","Энергетик монстер ⚡🖤"],desc:"60mg, 30мл"},
     {id:118,name:"🧪 Bjorn Joker 🃏",price:20,cat:"liquid",brand:"bjorn",flavors:["Клубника банан 🍓🍌","Кола вишня 🥤🍒","Черника мята 🫐🌿","Энергетик ⚡","Вишня клюква 🍒🫐"],desc:"80 мг, 30мл"},
-    
-    // Обновленный Headshot по скрину
     {id:601,name:"🧪 Bjorn Headshot",price:20,cat:"liquid",brand:"bjorn",isNew:true,flavors:[
-      "Банан с кислинкой",
-      "Гранат мандарин",
-      "Грейпфрут сибирские ягоды",
-      "Дыня клюква",
-      "Ежевика с кислинкой",
-      "Киви арбуз",
-      "Клубника с кислинкой",
-      "Малина клюква",
-      "Нектарин вишня",
-      "Черника брусника",
-      "Яблочный скитлс"
+      "Банан с кислинкой","Гранат мандарин","Грейпфрут сибирские ягоды","Дыня клюква","Ежевика с кислинкой","Киви арбуз","Клубника с кислинкой","Малина клюква","Нектарин вишня","Черника брусника","Яблочный скитлс"
     ],desc:"100 мг, 30мл"},
-
     {id:111,name:"🧪 Anima Love Zombie",price:17,cat:"liquid",brand:"anima",flavors:["Яблоко виноград 🍎🍇","Клубничный леденец 🍓🍬","Клубника банан 🍓🍌","Малина с кислинкой 🍓","Арбузный Бабл гам 🍉🫧","Алоэ виноград 🌵🍇"],desc:"60mg, 30мл"},
     {id:114,name:"🧪 Anima Love Sour",price:16,cat:"liquid",brand:"anima",flavors:["Кислая черника апельсин 🫐🍊🍋","Кислый зеленый виноград 🍇🍋","Дыня черника 🍈🫐","Кислые ягодные червячки 🪱🍋","Кислый скитлс 🍬🍋","Клубника банан 🍓🍌","Морс из диких ягод 🫐🍓","Смородиновый лимонад 🫐🍋","Энергетик малина ⚡🍓"],desc:"50mg, 30мл"},
     {id:117,name:"🧪 Anima Love Killer",price:17,cat:"liquid",brand:"anima",flavors:["Арбузный смузи 🍉🥤","Банан клубника 🍌🍓","Виноград вишня 🍇🍒","Вишневая газировка 🍒🫧","Клубничный коктейль 🍓🍹","Чернично-малиновые червячки 🫐🍓🪱","Яблочный лимонад 🍎🍋","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
     {id:119,name:"🧪 Anima Love Phobia",price:17,cat:"liquid",brand:"anima",flavors:["Вишневый скитлс 🍒🍬","Дикие ягоды 🫐🍓","Кислые ягодные червячки 🪱🍋","Клубнично-банановый фреш 🍓🍌🥤","Морс из домашних ягод 🫐🍓","Ред Булл малина ⚡🍓","Ред Булл со льдом ⚡🧊","Смородина лимонад 🫐🍋","Фруктовый скитлс 🍬🍊","Ягодный Ред Булл ⚡🫐"],desc:"70мг, 30мл"},
-    
-    // Обновленный Anima Love по последнему скрину
     {id:133,name:"🧪 Anima Love",price:16,cat:"liquid",brand:"anima",flavors:[
-      "Вишневый сок",
-      "Кислые ягодные червячки",
-      "Кислый скитлс",
-      "Клубника банан",
-      "Ледяной виноград",
-      "Морозные лесные ягоды",
-      "Морозный ред булл",
-      "Морс из диких ягод",
-      "Энергетик малина",
-      "Энергетик ягоды"
+      "Вишневый сок","Кислые ягодные червячки","Кислый скитлс","Клубника банан","Ледяной виноград","Морозные лесные ягоды","Морозный ред булл","Морс из диких ягод","Энергетик малина","Энергетик ягоды"
     ],desc:"50 мг, 30мл"},
-
     {id:104,name:"🧪 Злая Монашка",price:18,cat:"liquid",brand:"злая монашка",flavors:["Энергетик арбуз ⚡🍉","Жвачка арбуз 🫧🍉","Пина колада 🍹🥥","Клубнично ежевичный морс 🍓🫐","Доктор Пеппер черешня 🥤🍒","Клубника личи 🍓🥭"],desc:"70mg, 30мл"},
     {id:120,name:"🧪 Злая Монашка Ice",price:18,cat:"liquid",brand:"злая монашка",flavors:["Клубника арбуз лед 🍓🍉🧊","Морс из красных ягод лед 🍓🧊","Смородиновый мармелад лед 🫐🍬🧊"],desc:"70 мг, 30мл"},
     {id:127,name:"🧪 Злая Монашка Buble",price:18,cat:"liquid",brand:"злая монашка",flavors:["Арбузная конфета 🍉🍬","Вишневый тик-так 🍒🍬","Кислый скитлс черешня 🍒🍬🍋","Клубничный бабл-гам 🍓🫧","Смородиновый холлс 🫐🍬","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
@@ -661,18 +559,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:125,name:"🧪 Monster Hardcore",price:16,cat:"liquid",brand:"monster",flavors:["Смородиновый коктейль 🫐🥤","Фруктовый коктейль 🍓🥭🍍"],desc:"50 мг, 30мл"},
     {id:126,name:"🧪 Monster Iceberg",price:16,cat:"liquid",brand:"monster",flavors:["Арбузный фреш 🍉🥤","Вишневый смузи 🍒🥤","Ледяные ягоды 🧊🫐🍓","Ментоловый спрайт 🌿🧊🫧","Клубничный коктейль 🍓🥤","Розовый лимонад 🌸🍋🥤","Смородиновый смузи 🫐🥤"],desc:"50 мг, 30мл"},
     {id:128,name:"🧪 Самоубийца Danger",price:20,cat:"liquid",brand:"самоубийца",flavors:[
-      "Виноград смородина мята",
-      "Вишневый холлс",
-      "Вишня виноград",
-      "Зеленый скитлс",
-      "Земляничный спрайт",
-      "Классический энергетик",
-      "Мармеладный энергетик",
-      "Ягодная жвачка",
-      "Арбузно-дынный фреш",
-      "Кола лесные ягоды",
-      "Клубника ежевика мята",
-      "Энергетик персик"
+      "Виноград смородина мята","Вишневый холлс","Вишня виноград","Зеленый скитлс","Земляничный спрайт","Классический энергетик","Мармеладный энергетик","Ягодная жвачка","Арбузно-дынный фреш","Кола лесные ягоды","Клубника ежевика мята","Энергетик персик"
     ],desc:"100 мг, 30мл"},
     {id:81,name:"🧪 Монашка Hotspot",price:18,cat:"liquid",brand:"hotspot , монашка",flavors:["Мармеладные червячки 🍬🪱","Ледяной энергетик ⚡🧊","Вишня ледяной лайм 🍒🧊🍋","Кислый ленточки вишня черника 🎀🍒🫐","Кислые клубничный чупа чупс 🍓🍭","Кислый скитлс малина ананас 🍬🍓🍍","Клубника лайм 🍓🍋","Манго черная смородина 🥭🫐","Морозные лесные ягоды 🧊🫐🍓"],desc:"30мл"},
     {id:106,name:"🧪 Hotspot x Podonki 60 мг",price:15,cat:"liquid",brand:"hotspot , podonki",flavors:["Освежающий лимонад лайм мята 🍋🌿❄️","Холодное яблоко 🍎🧊","Холодный арбуз 🍉🧊"],desc:"60мг"},
@@ -696,7 +583,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:121,name:"🔧 Испаритель Voopoo V.THRU 0.4 Ом",price:13,cat:"consumables",brand:"voopoo",flavors:[],desc:"0.4 Ом"},
     {id:51,name:"🔧 Никобустер Salt (+20мг на 30 мл)",price:3,cat:"consumables",brand:"jord",flavors:[],desc:"Для миксовки"},
 
-    // ===== НОВЫЕ СИГАРЕТЫ (ТАБАК) =====
+    // ===== СИГАРЕТЫ (ТАБАК) =====
     {id:801,name:"🚬 Marlboro Gold Selected",price:15,cat:"tobacco",brand:"marlboro",flavors:["3 блока (30 пачек)","KING SIZE"],desc:"Сигареты"},
     {id:802,name:"🚬 Marlboro Premium Black",price:15,cat:"tobacco",brand:"marlboro",flavors:["2 блока (20 пачек)","KING SIZE"],desc:"Сигареты"},
     {id:803,name:"🚬 Marlboro Classic",price:15,cat:"tobacco",brand:"marlboro",flavors:["2 блока (20 пачек)","KING SIZE"],desc:"Сигареты"},
@@ -727,9 +614,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 
   function lockScroll(){ document.body.classList.add('lock'); }
   function unlockScroll(){
-    if (!document.querySelector('.modal.open, .drawer.open')) {
-      document.body.classList.remove('lock');
-    }
+    if (!document.querySelector('.modal.open, .drawer.open')) document.body.classList.remove('lock');
   }
 
   const tg = window.Telegram?.WebApp;
@@ -749,10 +634,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     const lat = 53.844120;
     const lon = 27.640362;
     const url = `https://yandex.ru/maps/?pt=${lon},${lat}&z=17&l=map`;
-    try {
-      if (tg?.openLink) tg.openLink(url);
-      else window.open(url, '_blank');
-    } catch(e) { window.location.href = url; }
+    try { if (tg?.openLink) tg.openLink(url); else window.open(url, '_blank'); } catch(e) { window.location.href = url; }
   }
   window.openYandexMaps = openYandexMaps;
 
@@ -781,7 +663,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         try {
           supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
           productsSupabase = window.supabase.createClient(PRODUCTS_SUPABASE_URL, PRODUCTS_SUPABASE_KEY);
-          console.log('[Supabase] основной проект подключён; каталог подключён отдельно');
           if (cb) cb();
         } catch(e){ console.error('[Supabase]', e); }
         return;
@@ -827,23 +708,14 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
 
   function stockKey(id, flavor){ return `${id}|${flavor||''}`; }
-  function getStock(id, flavor){
-    const key = stockKey(id, flavor);
-    return key in stockCache ? stockCache[key] : null;
-  }
+  function getStock(id, flavor){ const key = stockKey(id, flavor); return key in stockCache ? stockCache[key] : null; }
   function getProductTotalStock(p){
-    if (!p.flavors || p.flavors.length === 0){
-      return getStock(p.id, '');
-    }
+    if (!p.flavors || p.flavors.length === 0) return getStock(p.id, '');
     let total = 0;
-    for (const f of p.flavors){
-      const s = getStock(p.id, f);
-      if (s === null) return null;
-      total += s;
-    }
+    for (const f of p.flavors){ const s = getStock(p.id, f); if (s === null) return null; total += s; }
     return total;
   }
-  // Каталог загружается из Supabase. Если таблица ещё не создана, остаётся встроенный каталог.
+
   async function loadProducts(){
     if (!productsSupabase) return;
     try {
@@ -851,7 +723,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       if (error) throw error;
       if (!Array.isArray(data)) return;
       productsTableEmpty = data.length === 0;
-      if (data.length === 0) return; // До первой миграции сохраняем старый каталог в коде.
+      if (data.length === 0) return;
       P = data.map(row => ({
         id:Number(row.id), name:row.name||'', price:Number(row.price)||0,
         oldPrice:row.old_price == null ? null : Number(row.old_price),
@@ -860,8 +732,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         isNew:!!row.is_new, isFeatured:!!row.is_featured, isSale:!!row.is_sale,
         image_url:row.image_url||''
       }));
-      console.log('[products] загружено:', P.length);
-    } catch(e){ console.warn('[products] таблица недоступна, используется локальный каталог:', e.message); }
+    } catch(e){ console.warn('[products] fallback local', e.message); }
   }
 
   function escapeProductText(value){
@@ -957,8 +828,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
 
   async function renderProductAdmin(){
-    const root = $('adminContent');
-    if (!root) return;
+    const root = $('adminContent'); if (!root) return;
     if (!ADMIN_IDS.includes(Number(user.id))) { root.innerHTML = '<p style="color:var(--err)">Нет доступа</p>'; return; }
     root.innerHTML = '<p style="text-align:center;color:var(--mut)">Загрузка товаров…</p>';
     await loadProducts();
@@ -983,6 +853,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       ${items || '<p style="text-align:center;color:var(--mut);padding:20px">Товаров пока нет</p>'}
       <p style="font-size:10px;color:var(--mut);line-height:1.5;margin-top:14px">Фотографии загружаются в Supabase Storage, каталог — в таблицу products. Для работы нужны таблица и bucket products.</p>`;
   }
+  window.editProduct = editProduct; window.closeProductEditor = closeProductEditor; window.saveProduct = saveProduct; window.deleteProduct = deleteProduct; window.migrateOldProducts = migrateOldProducts;
 
   async function loadStock(){
     if (!supabase) return;
@@ -991,7 +862,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       if (data){
         stockCache = {};
         data.forEach(s => { stockCache[stockKey(s.product_id, s.flavor)] = s.quantity; });
-        console.log('[stock] позиций:', data.length);
       }
     } catch(e){ console.warn('[stock]', e); }
   }
@@ -1002,11 +872,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       const key = stockKey(it.id, it.flavor);
       if (!(key in stockCache)) continue;
       const newQty = Math.max(0, (stockCache[key] || 0) - it.qty);
-      try {
-        await supabase.from('stock').update({ quantity: newQty })
-          .eq('product_id', it.id).eq('flavor', it.flavor || '');
-        stockCache[key] = newQty;
-      } catch(e){ console.warn('[stock decrease]', e); }
+      try { await supabase.from('stock').update({ quantity: newQty }).eq('product_id', it.id).eq('flavor', it.flavor || ''); stockCache[key] = newQty; } catch(e){}
     }
   }
   async function increaseStock(items){
@@ -1016,11 +882,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       const key = stockKey(it.id, it.flavor);
       if (!(key in stockCache)) continue;
       const newQty = (stockCache[key] || 0) + it.qty;
-      try {
-        await supabase.from('stock').update({ quantity: newQty })
-          .eq('product_id', it.id).eq('flavor', it.flavor || '');
-        stockCache[key] = newQty;
-      } catch(e){ console.warn('[stock increase]', e); }
+      try { await supabase.from('stock').update({ quantity: newQty }).eq('product_id', it.id).eq('flavor', it.flavor || ''); stockCache[key] = newQty; } catch(e){}
     }
   }
 
@@ -1029,23 +891,12 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     try {
       const { data: existing } = await supabase.from('users').select('*').eq('telegram_id', user.id).maybeSingle();
       if (existing) { currentUserData = existing; return; }
-
       const sp = tg?.initDataUnsafe?.start_param;
       let referredBy = null;
-      if (sp && sp.startsWith('ref_')) {
-        const rid = parseInt(sp.substring(4));
-        if (rid && rid !== user.id) referredBy = rid;
-      }
-
-      const { data: newUser } = await supabase.from('users').insert({
-        telegram_id: user.id, username: user.username||'', first_name: user.first_name||'', referred_by: referredBy
-      }).select().maybeSingle();
+      if (sp && sp.startsWith('ref_')) { const rid = parseInt(sp.substring(4)); if (rid && rid !== user.id) referredBy = rid; }
+      const { data: newUser } = await supabase.from('users').insert({ telegram_id: user.id, username: user.username||'', first_name: user.first_name||'', referred_by: referredBy }).select().maybeSingle();
       currentUserData = newUser;
-
-      if (referredBy) {
-        await supabase.from('referrals').insert({ referrer_id: referredBy, referred_id: user.id, status:'pending' });
-        showToast('👋 Ты пришёл по приглашению! Первый заказ = 20% обоим');
-      }
+      if (referredBy) { await supabase.from('referrals').insert({ referrer_id: referredBy, referred_id: user.id, status:'pending' }); showToast('👋 Ты пришёл по приглашению! Первый заказ = 20% обоим'); }
     } catch(e){}
   }
 
@@ -1057,28 +908,21 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         await supabase.from('referrals').update({ status:'completed' }).eq('referred_id', user.id);
         await supabase.from('users').update({ referral_credited:true, referral_discount_available:true }).eq('telegram_id', user.id);
         await supabase.from('users').update({ referral_discount_available:true }).eq('telegram_id', currentUserData.referred_by);
-        currentUserData.referral_credited = true;
-        currentUserData.referral_discount_available = true;
+        currentUserData.referral_credited = true; currentUserData.referral_discount_available = true;
         showToast('🎉 Реферал сработал! 20% у тебя и друга');
       }
     } catch(e){}
   }
 
-  function getReferralLink(){ 
-    return `https://t.me/${BOT_USERNAME}/${APP_SHORT_NAME}?startapp=ref_${user.id}`; 
-  }
-
+  function getReferralLink(){ return `https://t.me/${BOT_USERNAME}/${APP_SHORT_NAME}?startapp=ref_${user.id}`; }
   async function shareReferral(){
     const link = getReferralLink();
     const text = `🔥 Trahan Zizhka — жидкости, снюс и поды! Перейди по ссылке, сделай первый заказ — получим по 20% 🎁`;
     const shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text);
-    try {
-      if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
-      else window.open(shareUrl, '_blank');
-    } catch(e){
-      try { await navigator.clipboard.writeText(link); showToast('Ссылка скопирована ✓'); } catch(e2){ showToast('Не удалось', true); }
-    }
+    try { if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl); else window.open(shareUrl, '_blank'); }
+    catch(e){ try { await navigator.clipboard.writeText(link); showToast('Ссылка скопирована ✓'); } catch(e2){ showToast('Не удалось', true); } }
   }
+  window.shareReferral = shareReferral;
 
   function renderProducts(){
     try {
@@ -1091,7 +935,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       let list = P.filter(p => {
         if (isFavFilter && !favorites.has(p.id)) return false;
         if (isSaleFilter && !p.isSale) return false;
-        
         const catOK = isFavFilter || isSaleFilter || curCat === 'all' || p.cat === curCat;
         const brandOK = curBrand === 'all' || String(p.brand||'').toLowerCase() === curBrand.toLowerCase();
         if (!catOK || !brandOK) return false;
@@ -1102,13 +945,9 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         return true;
       });
 
-      // Сортировка: Сначала скидки (0), потом хиты (1), потом остальные (2).
-      // Товары не в наличии всегда в самом низу.
       const withMeta = list.map(p => {
         const isOut = getProductTotalStock(p) === 0 ? 1 : 0;
-        let priority = 2; 
-        if (p.isSale) priority = 0;
-        else if (p.isFeatured) priority = 1;
+        let priority = 2; if (p.isSale) priority = 0; else if (p.isFeatured) priority = 1;
         return { p, out: isOut, priority };
       });
 
@@ -1121,11 +960,10 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       }[currentSort] || (() => 0);
 
       withMeta.sort((a, b) => {
-        if (a.out !== b.out) return a.out - b.out; 
+        if (a.out !== b.out) return a.out - b.out;
         if (a.priority !== b.priority) return a.priority - b.priority;
         return cmp(a, b);
       });
-
       list = withMeta.map(x => x.p);
 
       const info = $('productsInfo');
@@ -1150,21 +988,15 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         const outOfStock = totalStock === 0;
         const stockInfo = (isAdminUser && totalStock !== null && totalStock > 0) ? `<div class="stock-info">📦 ${totalStock} шт</div>` : '';
         const outBadge = outOfStock ? `<span class="badge out">Нет в наличии</span>` : '';
-        
         const featuredClass = p.isFeatured ? ' featured' : '';
         const saleClass = p.isSale ? ' sale' : '';
-        
         let saleBadge = '';
         if (p.isSale && !outOfStock) {
           let percent = 0;
-          if (p.oldPrice && p.oldPrice > p.price) {
-            percent = Math.round((1 - p.price / p.oldPrice) * 100);
-          }
+          if (p.oldPrice && p.oldPrice > p.price) percent = Math.round((1 - p.price / p.oldPrice) * 100);
           saleBadge = `<span class="badge sale">СКИДКА ${percent > 0 ? '-' + percent + '%' : ''}</span>`;
         }
-
         const isFav = favorites.has(p.id);
-        
         const priceHtml = p.isSale && p.oldPrice 
           ? `<div class="price-block"><span class="old-price">${p.oldPrice}</span><div class="price" style="color:#ff4d6d">${p.price}<small style="color:#ff4d6d">BYN</small></div></div>`
           : `<div class="price">${p.price}<small>BYN</small></div>`;
@@ -1174,7 +1006,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
           ${saleBadge}
           <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" aria-label="Избранное">${isFav?'❤️':'🤍'}</button>
           <div class="product-img">
-            <img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" loading="lazy" onerror="this.parentElement.style.display='none'">
           </div>
           <div class="product-cat">${CAT_NAMES[p.cat]}</div>
           <h3>${p.name}</h3>
@@ -1212,11 +1044,9 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   });
 
   function toggleFavorite(id){
-    if (favorites.has(id)) favorites.delete(id);
-    else favorites.add(id);
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
     try { safeSet('tz_favorites', JSON.stringify([...favorites])); } catch(e){}
-    haptic();
-    renderProducts();
+    haptic(); renderProducts();
   }
   window.toggleFavorite = toggleFavorite;
 
@@ -1227,79 +1057,61 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     searchTimer = setTimeout(() => { searchQuery = val; renderProducts(); }, 220);
   });
   $('searchInput')?.addEventListener('search', e => { searchQuery = e.target.value; renderProducts(); });
-
   $('sortSelect')?.addEventListener('change', e => { currentSort = e.target.value; renderProducts(); });
 
   const backToTopEl = $('backToTop');
-  let backToTopVisible = false;
-  let scrollRaf = null;
+  let backToTopVisible = false; let scrollRaf = null;
   function updateBackToTop(){
     const show = window.scrollY > 500;
-    if (show !== backToTopVisible){
-      backToTopVisible = show;
-      backToTopEl?.classList.toggle('show', show);
-    }
+    if (show !== backToTopVisible){ backToTopVisible = show; backToTopEl?.classList.toggle('show', show); }
   }
-  window.addEventListener('scroll', () => {
-    if (scrollRaf) return;
-    scrollRaf = requestAnimationFrame(() => { scrollRaf = null; updateBackToTop(); });
-  }, { passive: true });
-  backToTopEl?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    haptic();
-  });
+  window.addEventListener('scroll', () => { if (scrollRaf) return; scrollRaf = requestAnimationFrame(() => { scrollRaf = null; updateBackToTop(); }); }, { passive: true });
+  backToTopEl?.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); haptic(); });
 
   function updateCount(){ const el = $('cartCount'); if (el) el.textContent = Object.values(cart).reduce((s,i)=>s+i.qty, 0); }
   function subtotal(){ return Object.values(cart).reduce((s,i) => { const p = getP(i.id); return s + (p ? p.price * i.qty : 0); }, 0); }
 
   async function openCart(){
     closeAll();
-    if (supabase && user.id){
-      try {
-        const { data: u } = await supabase.from('users').select('*').eq('telegram_id', user.id).maybeSingle();
-        if (u) currentUserData = u;
-      } catch(e){}
-    }
-    updateCartUI(); 
-    $('cartDrawer')?.classList.add('open'); 
-    $('overlay')?.classList.add('open'); 
-    lockScroll();
+    if (supabase && user.id){ try { const { data: u } = await supabase.from('users').select('*').eq('telegram_id', user.id).maybeSingle(); if (u) currentUserData = u; } catch(e){} }
+    updateCartUI(); $('cartDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll();
   }
+  window.openCart = openCart;
+
   function openProfile(){ if (!isTG) return showToast('Открой через Telegram', true); closeAll(); renderProfile(); $('profileDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
+  window.openProfile = openProfile;
+
   function openPromos(){ closeAll(); renderPromos(); $('promosDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
-  function openAdmin(){ 
+  window.openPromos = openPromos;
+
+  function openAdmin(){
     if (!ADMIN_IDS.includes(Number(user.id))) { showToast('Нет доступа', true); return; }
-    closeAll(); 
-    adminTab = 'orders';
+    closeAll(); adminTab = 'orders';
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === 'orders'));
-    renderAdmin(); 
-    $('adminDrawer')?.classList.add('open'); 
-    $('overlay')?.classList.add('open'); 
-    lockScroll();
+    renderAdmin(); $('adminDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll();
   }
+  window.openAdmin = openAdmin;
+
   function switchAdminTab(tab){
     adminTab = tab;
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
-    if (tab === 'orders') renderAdmin();
-    else if (tab === 'stock') renderStock();
-    else if (tab === 'products') renderProductAdmin();
+    if (tab === 'orders') renderAdmin(); else if (tab === 'stock') renderStock(); else if (tab === 'products') renderProductAdmin();
   }
-  function closeAll(){ 
-    ['cartDrawer','profileDrawer','promosDrawer','adminDrawer'].forEach(id => $(id)?.classList.remove('open')); 
-    $('overlay')?.classList.remove('open'); 
-    unlockScroll();
-  }
+  window.switchAdminTab = switchAdminTab;
 
-  function hasLoyaltyNow(){
-    return (orders.length % 10) === 9;
+  function closeAll(){
+    ['cartDrawer','profileDrawer','promosDrawer','adminDrawer'].forEach(id => $(id)?.classList.remove('open'));
+    $('overlay')?.classList.remove('open'); unlockScroll();
   }
+  window.closeAll = closeAll;
+
+  function hasLoyaltyNow(){ return (orders.length % 10) === 9; }
 
   function updateCartUI(){
     try {
       const items = $('cartItems'); if (!items) return;
       const entries = Object.entries(cart);
       const hasItems = entries.length > 0;
-
       items.innerHTML = !hasItems
         ? `<div class="cart-empty"><div class="em">🛒</div><p>Корзина пуста</p></div>`
         : entries.map(([k, it]) => {
@@ -1367,11 +1179,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
           <button class="checkout-btn" onclick="openConfirmOrder()">Оформить заказ</button>`;
 
       foot.querySelectorAll('.pay-opt').forEach(btn => {
-        btn.onclick = () => {
-          payMethod = btn.dataset.pay;
-          cashAmount = 0;
-          updateCartUI();
-        };
+        btn.onclick = () => { payMethod = btn.dataset.pay; cashAmount = 0; updateCartUI(); };
       });
     } catch(e){}
   }
@@ -1385,13 +1193,12 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     const refDisc = currentUserData?.referral_discount_available ? sub * 0.2 : 0;
     const finalDisc = Math.max(promoDisc, loyaltyDisc, refDisc);
     const total = Math.max(0, sub - finalDisc);
-    
-    const hint = $('cashChangeHint');
-    if (!hint) return;
+    const hint = $('cashChangeHint'); if (!hint) return;
     if (cashAmount <= 0) hint.innerHTML = `<span style="color:var(--mut)">Введи сумму</span>`;
     else if (cashAmount < total) hint.innerHTML = `<span style="color:var(--err)">Не хватает ${fmt(total - cashAmount)} BYN</span>`;
     else hint.innerHTML = `<span style="color:var(--ok)">Сдача: ${fmt(cashAmount - total)} BYN</span>`;
   }
+  window.onCashInput = onCashInput;
 
   function changeQty(k, d){
     if (!cart[k]) return;
@@ -1405,15 +1212,16 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     }
     save(); updateCartUI(); updateCount();
   }
+  window.changeQty = changeQty;
+
   function rmItem(k){
     if (!cart[k]) return;
-    const p = getP(cart[k].id);
-    const qty = cart[k].qty;
+    const p = getP(cart[k].id); const qty = cart[k].qty;
     const msg = qty > 1 ? `Удалить все ${qty} шт «${p?.name}»?` : `Удалить «${p?.name}»?`;
     if (!confirm(msg)) return;
-    delete cart[k];
-    save(); updateCartUI(); updateCount();
+    delete cart[k]; save(); updateCartUI(); updateCount();
   }
+  window.rmItem = rmItem;
 
   async function renderProfile(){
     try {
@@ -1422,25 +1230,15 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       const status = getStatus(count);
       const nextStatus = count < 50 ? getStatus(count + 1) : null;
       const statusText = nextStatus ? `До «${nextStatus.name}» осталось ${nextStatus.min - count} зак.` : 'Максимум!';
-
       $('profileUser').innerHTML = `
         <div class="avatar" id="pfAvatar">${user.photo_url ? `<img src="${user.photo_url}">` : name[0].toUpperCase()}</div>
         <div><h4>${name}${user.is_premium ? ' ⭐' : ''}</h4><span>${user.username ? '@'+user.username : ''}</span></div>`;
-
       let userOrders = orders;
-      if (supabase && user.id) {
-        try {
-          const { data: o } = await supabase.from('orders').select('*').eq('user_id', user.id).order('created_at', { ascending:false });
-          if (o) userOrders = o;
-        } catch(e){}
-      }
-
+      if (supabase && user.id) { try { const { data: o } = await supabase.from('orders').select('*').eq('user_id', user.id).order('created_at', { ascending:false }); if (o) userOrders = o; } catch(e){} }
       $('profileStats').innerHTML = `
         <div class="stat"><div class="stat-label">Заказов</div><div class="stat-val">${userOrders.length}</div></div>
         <div class="stat"><div class="stat-label">Потрачено</div><div class="stat-val">${fmt(userOrders.reduce((s,o)=>s+Number(o.total),0))} BYN</div></div>`;
-
       const statusLabel = s => s === 'confirmed' ? 'Выполнен' : s === 'cancelled' ? 'Отменён' : 'Ожидает';
-
       $('profileContent').innerHTML = `
         <div class="pf-section">
           <div class="pf-title">Твой статус</div>
@@ -1468,40 +1266,17 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 
   async function renderPromos(){
     try {
-      const count = orders.length;
-      const progress = count % 10;
-      const isReady = progress === 9;
-      const display = isReady ? 10 : progress;
-
+      const count = orders.length; const progress = count % 10; const isReady = progress === 9; const display = isReady ? 10 : progress;
       $('loyaltyCounter').textContent = `${display} / 10`;
       $('loyaltyBar').style.width = (display * 10) + '%';
-      $('loyaltyHint').innerHTML = isReady
-        ? `<b style="color:var(--acc)">🎉 Следующий заказ со скидкой 20%!</b>`
-        : `Осталось ${9 - progress} ${plural(9-progress, 'заказ', 'заказа', 'заказов')} до скидки`;
-
+      $('loyaltyHint').innerHTML = isReady ? `<b style="color:var(--acc)">🎉 Следующий заказ со скидкой 20%!</b>` : `Осталось ${9 - progress} ${plural(9-progress, 'заказ', 'заказа', 'заказов')} до скидки`;
       if (activePromo) {
         $('activePromoBox').innerHTML = `<div class="active-discount"><div class="active-discount-text"><b>${activePromo.code}</b><span>−${activePromo.discountPercent}%</span></div><button class="remove-promo" onclick="removePromo()">×</button></div>`;
-        $('activePromoBox').classList.remove('hidden');
-        $('promoInputRow').classList.add('hidden');
-      } else {
-        $('activePromoBox').classList.add('hidden');
-        $('promoInputRow').classList.remove('hidden');
-      }
-
+        $('activePromoBox').classList.remove('hidden'); $('promoInputRow').classList.add('hidden');
+      } else { $('activePromoBox').classList.add('hidden'); $('promoInputRow').classList.remove('hidden'); }
       let refs = { total:0, completed:0 };
-      if (supabase && user.id) {
-        try {
-          const { data: r } = await supabase.from('referrals').select('*').eq('referrer_id', user.id);
-          if (r) { refs.total = r.length; refs.completed = r.filter(x => x.status === 'completed').length; }
-          const { data: u } = await supabase.from('users').select('*').eq('telegram_id', user.id).maybeSingle();
-          if (u) currentUserData = u;
-        } catch(e){}
-      }
-
-      const refBonus = currentUserData?.referral_discount_available
-        ? `<span class="ref-bonus available">✓ Доступна</span>`
-        : `<span class="ref-bonus used">Нет</span>`;
-
+      if (supabase && user.id) { try { const { data: r } = await supabase.from('referrals').select('*').eq('referrer_id', user.id); if (r) { refs.total = r.length; refs.completed = r.filter(x => x.status === 'completed').length; } const { data: u } = await supabase.from('users').select('*').eq('telegram_id', user.id).maybeSingle(); if (u) currentUserData = u; } catch(e){} }
+      const refBonus = currentUserData?.referral_discount_available ? `<span class="ref-bonus available">✓ Доступна</span>` : `<span class="ref-bonus used">Нет</span>`;
       const refBlock = $('refBlock');
       if (refBlock) {
         refBlock.innerHTML = `
@@ -1525,68 +1300,28 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   async function applyPromo(){
     if (!user.id) return showToast('Открой через Telegram', true);
     if (promoLoading) return;
-    const code = $('promoInput').value.trim().toUpperCase();
-    if (!code) return;
-    promoLoading = true;
-    $('promoBtn').disabled = true;
-    $('promoMsg').textContent = 'Проверяем...';
-    $('promoMsg').className = 'promo-msg';
-
-    let success = false;
-    let percent = 0;
-    let msgText = '';
-
+    const code = $('promoInput').value.trim().toUpperCase(); if (!code) return;
+    promoLoading = true; $('promoBtn').disabled = true; $('promoMsg').textContent = 'Проверяем...'; $('promoMsg').className = 'promo-msg';
+    let success = false; let percent = 0; let msgText = '';
     if (supabase) {
       try {
         let { data, error } = await supabase.rpc('activate_promo_code', { p_code: code, p_telegram_id: user.id });
-        
-        if (error || !data?.ok) {
-          const { data: d2, error: e2 } = await supabase.rpc('activate_promo_code', { 
-            p_code: code.toLowerCase(), p_telegram_id: user.id 
-          });
-          if (!e2 && d2?.ok) { data = d2; error = null; }
-        }
-        
-        if (!error && data?.ok) {
-          success = true;
-          percent = Number(data.discount_percent) || 0;
-        } else {
-          msgText = data?.message || error?.message || 'Промокод не найден';
-        }
-      } catch (e) {
-        console.warn('Supabase RPC error:', e);
-        msgText = 'Ошибка связи';
-      }
-    } else {
-      msgText = 'База не подключена';
-    }
-
+        if (error || !data?.ok) { const { data: d2, error: e2 } = await supabase.rpc('activate_promo_code', { p_code: code.toLowerCase(), p_telegram_id: user.id }); if (!e2 && d2?.ok) { data = d2; error = null; } }
+        if (!error && data?.ok) { success = true; percent = Number(data.discount_percent) || 0; } else { msgText = data?.message || error?.message || 'Промокод не найден'; }
+      } catch (e) { msgText = 'Ошибка связи'; }
+    } else msgText = 'База не подключена';
     if (!success) {
-      const LOCAL_PROMOS = {
-        'WELCOME2': 20, 'POSE20': 20, 'CLIENTA20': 20,
-        'CLIENTB20': 20, 'VIP25': 25, 'SL1M4GUN': 20
-      };
-      if (LOCAL_PROMOS[code]) {
-        success = true;
-        percent = LOCAL_PROMOS[code];
-        console.log('[promo] used local fallback for', code);
-      }
+      const LOCAL_PROMOS = { 'WELCOME2': 20, 'POSE20': 20, 'CLIENTA20': 20, 'CLIENTB20': 20, 'VIP25': 25, 'SL1M4GUN': 20 };
+      if (LOCAL_PROMOS[code]) { success = true; percent = LOCAL_PROMOS[code]; }
     }
-
-    if (success && percent > 0) {
-      activePromo = { code: code, discountPercent: percent };
-      save(); renderPromos(); updateCartUI();
-      $('promoMsg').textContent = `✅ Активирован! Скидка ${percent}%`;
-      $('promoMsg').className = 'promo-msg ok';
-    } else {
-      $('promoMsg').textContent = msgText || 'Промокод не найден';
-      $('promoMsg').className = 'promo-msg err';
-    }
-    promoLoading = false;
-    $('promoBtn').disabled = false;
+    if (success && percent > 0) { activePromo = { code: code, discountPercent: percent }; save(); renderPromos(); updateCartUI(); $('promoMsg').textContent = `✅ Активирован! Скидка ${percent}%`; $('promoMsg').className = 'promo-msg ok'; }
+    else { $('promoMsg').textContent = msgText || 'Промокод не найден'; $('promoMsg').className = 'promo-msg err'; }
+    promoLoading = false; $('promoBtn').disabled = false;
   }
+  window.applyPromo = applyPromo;
 
   function removePromo(){ activePromo = null; save(); renderPromos(); updateCartUI(); }
+  window.removePromo = removePromo;
 
   async function renderAdmin(){
     $('adminContent').innerHTML = '<p style="text-align:center;padding:20px;color:var(--mut)">Загрузка...</p>';
@@ -1596,26 +1331,17 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       if (error || !data) { $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${error?.message||'Ошибка'}</p>`; return; }
       if (!data.length) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--mut)">Заказов нет</p>'; return; }
       const statusLabel = s => s === 'confirmed' ? 'Выполнен' : s === 'cancelled' ? 'Отменён' : 'Новый';
-      
       $('adminContent').innerHTML = data.map(o => {
         const actions = [];
-        if (o.status === 'new'){
-          actions.push(`<button class="btn-confirm" onclick="confirmOrder('${o.order_id}')">✓ Подтвердить</button>`);
-          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">✕ Отменить</button>`);
-        } else if (o.status === 'confirmed'){
-          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">↩ Вернуть</button>`);
-        }
-        return `
-        <div class="admin-card">
+        if (o.status === 'new'){ actions.push(`<button class="btn-confirm" onclick="confirmOrder('${o.order_id}')">✓ Подтвердить</button>`); actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">✕ Отменить</button>`); }
+        else if (o.status === 'confirmed'){ actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">↩ Вернуть</button>`); }
+        return `<div class="admin-card">
           <div class="admin-head">
             <div><b style="color:var(--acc)">${o.order_id}</b><br><span class="admin-user">@${o.username} (ID: ${o.user_id})</span><br><span class="admin-user">${new Date(o.created_at).toLocaleString('ru-RU')}</span></div>
             <span class="order-status ${o.status}">${statusLabel(o.status)}</span>
           </div>
           <div class="admin-items">${(o.items||[]).map(i => `▪️ ${i.name}${i.flavor?` (${i.flavor})`:''} ×${i.qty}`).join('<br>')}</div>
-          <div class="admin-foot">
-            <span>Итого: ${fmt(o.total)} BYN</span>
-            <div class="admin-actions">${actions.join('')}</div>
-          </div>
+          <div class="admin-foot"><span>Итого: ${fmt(o.total)} BYN</span><div class="admin-actions">${actions.join('')}</div></div>
         </div>`;
       }).join('');
     } catch(e){ $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${e.message}</p>`; }
@@ -1624,69 +1350,39 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   async function renderStock(){
     $('adminContent').innerHTML = '<p style="text-align:center;padding:20px;color:var(--mut)">Загрузка...</p>';
     if (!supabase) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--err)">Supabase не подключён</p>'; return; }
-    
     await loadStock();
-    
     let html = '<p style="font-size:11px;color:var(--mut);margin-bottom:12px;text-align:center">Пустое поле = безлимит<br>Число = остаток на складе</p>';
-    
     for (const p of P){
       if (p.flavors?.length){
-        html += `<div class="stock-product">
-          <div class="stock-product-name">${p.name}</div>
-          ${p.flavors.map(f => {
-            const qty = stockCache[stockKey(p.id, f)];
-            const val = qty === undefined ? '' : qty;
-            const ph = qty === undefined ? '∞' : '0';
-            const cls = qty === 0 ? 'stock-out' : '';
-            return `<div class="stock-row ${cls}">
-              <span class="stock-flavor">${f}</span>
-              <input type="number" class="stock-input" min="0" value="${val}" placeholder="${ph}" data-pid="${p.id}" data-flavor="${f}" onchange="updateStockFromInput(this)">
-            </div>`;
-          }).join('')}
-        </div>`;
+        html += `<div class="stock-product"><div class="stock-product-name">${p.name}</div>${p.flavors.map(f => {
+          const qty = stockCache[stockKey(p.id, f)]; const val = qty === undefined ? '' : qty; const ph = qty === undefined ? '∞' : '0'; const cls = qty === 0 ? 'stock-out' : '';
+          return `<div class="stock-row ${cls}"><span class="stock-flavor">${f}</span><input type="number" class="stock-input" min="0" value="${val}" placeholder="${ph}" data-pid="${p.id}" data-flavor="${f}" onchange="updateStockFromInput(this)"></div>`;
+        }).join('')}</div>`;
       } else {
-        const qty = stockCache[stockKey(p.id, '')];
-        const val = qty === undefined ? '' : qty;
-        const ph = qty === undefined ? '∞' : '0';
-        html += `<div class="stock-product">
-          <div class="stock-product-name">${p.name}</div>
-          <div class="stock-row ${qty===0?'stock-out':''}">
-            <span class="stock-flavor">Без вкуса (общий остаток)</span>
-            <input type="number" class="stock-input" min="0" value="${val}" placeholder="${ph}" data-pid="${p.id}" data-flavor="" onchange="updateStockFromInput(this)">
-          </div>
-        </div>`;
+        const qty = stockCache[stockKey(p.id, '')]; const val = qty === undefined ? '' : qty; const ph = qty === undefined ? '∞' : '0';
+        html += `<div class="stock-product"><div class="stock-product-name">${p.name}</div><div class="stock-row ${qty===0?'stock-out':''}"><span class="stock-flavor">Без вкуса (общий остаток)</span><input type="number" class="stock-input" min="0" value="${val}" placeholder="${ph}" data-pid="${p.id}" data-flavor="" onchange="updateStockFromInput(this)"></div></div>`;
       }
     }
     $('adminContent').innerHTML = html;
   }
 
   async function updateStockFromInput(el){
-    const pid = Number(el.dataset.pid);
-    const flavor = el.dataset.flavor || '';
-    const val = el.value.trim();
-    const qty = val === '' ? null : Math.max(0, parseInt(val, 10) || 0);
+    const pid = Number(el.dataset.pid); const flavor = el.dataset.flavor || '';
+    const val = el.value.trim(); const qty = val === '' ? null : Math.max(0, parseInt(val, 10) || 0);
     if (!supabase) return;
     try {
       const { data: existing } = await supabase.from('stock').select('*').eq('product_id', pid).eq('flavor', flavor).maybeSingle();
-      if (existing) {
-        await supabase.from('stock').update({ quantity: qty }).eq('id', existing.id);
-      } else if (qty !== null) {
-        await supabase.from('stock').insert({ product_id: pid, flavor, quantity: qty });
-      }
-      stockCache[stockKey(pid, flavor)] = qty;
-      showToast('Остаток обновлён ✓');
-      renderProducts();
+      if (existing) await supabase.from('stock').update({ quantity: qty }).eq('id', existing.id);
+      else if (qty !== null) await supabase.from('stock').insert({ product_id: pid, flavor, quantity: qty });
+      stockCache[stockKey(pid, flavor)] = qty; showToast('Остаток обновлён ✓'); renderProducts();
     } catch(e){ showToast('Ошибка склада: ' + e.message, true); }
   }
   window.updateStockFromInput = updateStockFromInput;
 
   async function confirmOrder(orderId){
     if (!supabase) return;
-    try {
-      await supabase.from('orders').update({ status: 'confirmed' }).eq('order_id', orderId);
-      await renderAdmin();
-      showToast('Заказ подтверждён ✓');
-    } catch(e){ showToast('Ошибка: ' + e.message, true); }
+    try { await supabase.from('orders').update({ status: 'confirmed' }).eq('order_id', orderId); await renderAdmin(); showToast('Заказ подтверждён ✓'); }
+    catch(e){ showToast('Ошибка: ' + e.message, true); }
   }
   window.confirmOrder = confirmOrder;
 
@@ -1694,12 +1390,8 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     if (!supabase) return;
     try {
       const { data: o } = await supabase.from('orders').select('*').eq('order_id', orderId).maybeSingle();
-      if (o && o.status === 'confirmed' && o.items) {
-        await increaseStock(o.items);
-      }
-      await supabase.from('orders').update({ status: 'cancelled' }).eq('order_id', orderId);
-      await renderAdmin();
-      showToast('Заказ отменён');
+      if (o && o.status === 'confirmed' && o.items) await increaseStock(o.items);
+      await supabase.from('orders').update({ status: 'cancelled' }).eq('order_id', orderId); await renderAdmin(); showToast('Заказ отменён');
     } catch(e){ showToast('Ошибка: ' + e.message, true); }
   }
   window.cancelOrder = cancelOrder;
@@ -1707,24 +1399,21 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   function openFlavorModal(pid){
     const p = getP(pid); if (!p) return;
     modalPid = pid; modalFlavor = null;
-    const card = $('modalCard');
-    const hasFl = p.flavors?.length > 0;
+    const card = $('modalCard'); const hasFl = p.flavors?.length > 0;
     const imgSrc = p.image_url || `images/product${p.id}.jpg`;
     const flHtml = hasFl ? `
       <div class="mflavors-label">Выбери вариант / вкус</div>
       <div class="flavors-list">
         ${p.flavors.map(f => {
-          const st = getStock(p.id, f);
-          const out = st === 0;
+          const st = getStock(p.id, f); const out = st === 0;
           return `<button class="flavor-chip ${out?'out':''}" data-flavor="${escapeProductText(f)}" ${out?'disabled':''}>
             ${escapeProductText(f)}
             ${st !== null ? `<span class="fl-stock ${out?'out':''}">${out?'нет':st}</span>` : ''}
           </button>`;
         }).join('')}
       </div>` : '';
-
     card.innerHTML = `
-      <div class="modal-img"><img src="${escapeProductText(imgSrc)}" alt="${escapeProductText(p.name)}" onerror="this.style.display='none'"></div>
+      <div class="modal-img"><img src="${escapeProductText(imgSrc)}" alt="${escapeProductText(p.name)}" onerror="this.parentElement.style.display='none'"></div>
       <div class="modal-body">
         <h3>${escapeProductText(p.name)}</h3>
         <p style="color:var(--mut);font-size:13px;margin-bottom:12px">${escapeProductText(p.desc||'')}</p>
@@ -1734,36 +1423,16 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         <div class="price">${p.price}<small> BYN</small></div>
         <button class="btn" id="modalAddBtn" disabled>В корзину</button>
       </div>`;
-
-    const addBtn = $('modalAddBtn');
-    const chips = card.querySelectorAll('.flavor-chip');
+    const addBtn = $('modalAddBtn'); const chips = card.querySelectorAll('.flavor-chip');
     if (hasFl) {
-      chips.forEach(ch => {
-        ch.onclick = () => {
-          chips.forEach(x => x.classList.remove('sel'));
-          ch.classList.add('sel');
-          modalFlavor = ch.dataset.flavor;
-          addBtn.disabled = false;
-          haptic();
-        };
-      });
-    } else {
-      addBtn.disabled = false;
-    }
-    addBtn.onclick = () => {
-      addToCart(modalPid, modalFlavor);
-      closeModal();
-    };
-    $('flavorModal')?.classList.add('open');
-    lockScroll();
+      chips.forEach(ch => { ch.onclick = () => { chips.forEach(x => x.classList.remove('sel')); ch.classList.add('sel'); modalFlavor = ch.dataset.flavor; addBtn.disabled = false; haptic(); }; });
+    } else addBtn.disabled = false;
+    addBtn.onclick = () => { addToCart(modalPid, modalFlavor); closeModal(); };
+    $('flavorModal')?.classList.add('open'); lockScroll();
   }
   window.openFlavorModal = openFlavorModal;
 
-  function closeModal(){
-    $('flavorModal')?.classList.remove('open');
-    modalPid = null; modalFlavor = null;
-    unlockScroll();
-  }
+  function closeModal(){ $('flavorModal')?.classList.remove('open'); modalPid = null; modalFlavor = null; unlockScroll(); }
   window.closeModal = closeModal;
 
   function addToCart(pid, flavor){
@@ -1771,9 +1440,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     if (p.flavors?.length && !flavor) { showToast('Выбери вкус', true); return; }
     const key = `${pid}|${flavor||''}`;
     if (!cart[key]) cart[key] = { id: pid, flavor: flavor||'', qty: 0 };
-    cart[key].qty++;
-    save(); updateCount(); haptic();
-    showToast('Добавлено в корзину ✓');
+    cart[key].qty++; save(); updateCount(); haptic(); showToast('Добавлено в корзину ✓');
   }
   window.addToCart = addToCart;
 
@@ -1781,102 +1448,47 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) {
       e.stopPropagation();
-      const pid = Number(addBtn.dataset.add);
-      const p = getP(pid);
-      if (p && p.flavors?.length) openFlavorModal(pid);
-      else addToCart(pid, '');
+      const pid = Number(addBtn.dataset.add); const p = getP(pid);
+      if (p && p.flavors?.length) openFlavorModal(pid); else addToCart(pid, '');
       return;
     }
     const favBtn = e.target.closest('[data-fav]');
-    if (favBtn) {
-      e.stopPropagation();
-      toggleFavorite(Number(favBtn.dataset.fav));
-      return;
-    }
+    if (favBtn) { e.stopPropagation(); toggleFavorite(Number(favBtn.dataset.fav)); return; }
     const card = e.target.closest('.product');
-    if (card && !e.target.closest('button')) {
-      openFlavorModal(Number(card.dataset.pid));
-    }
+    if (card && !e.target.closest('button')) openFlavorModal(Number(card.dataset.pid));
   });
 
-  // ===== Подтверждение заказа =====
-  function openConfirmOrder(){
-    if (!Object.keys(cart).length) return showToast('Корзина пуста', true);
-    $('confirmCheckbox').checked = false;
-    toggleConfirmBtn();
-    $('confirmOrderModal')?.classList.add('open');
-    lockScroll();
-  }
+  function openConfirmOrder(){ if (!Object.keys(cart).length) return showToast('Корзина пуста', true); $('confirmCheckbox').checked = false; toggleConfirmBtn(); $('confirmOrderModal')?.classList.add('open'); lockScroll(); }
   window.openConfirmOrder = openConfirmOrder;
-
-  function closeConfirmOrder(){
-    $('confirmOrderModal')?.classList.remove('open');
-    unlockScroll();
-  }
+  function closeConfirmOrder(){ $('confirmOrderModal')?.classList.remove('open'); unlockScroll(); }
   window.closeConfirmOrder = closeConfirmOrder;
-
-  function toggleConfirmBtn(){
-    const cb = $('confirmCheckbox');
-    const btn = $('confirmSendBtn');
-    if (btn) btn.classList.toggle('active', !!cb?.checked);
-  }
+  function toggleConfirmBtn(){ const cb = $('confirmCheckbox'); const btn = $('confirmSendBtn'); if (btn) btn.classList.toggle('active', !!cb?.checked); }
   window.toggleConfirmBtn = toggleConfirmBtn;
 
   async function sendOrderToTG(){
-    const cb = $('confirmCheckbox');
-    if (!cb?.checked) return;
-    const items = Object.values(cart).map(it => {
-      const p = getP(it.id);
-      return { id: it.id, name: p?.name || 'Товар', flavor: it.flavor || '', qty: it.qty, price: p?.price || 0 };
-    });
-    const sub = subtotal();
-    const hasLoyalty = hasLoyaltyNow();
+    const cb = $('confirmCheckbox'); if (!cb?.checked) return;
+    const items = Object.values(cart).map(it => { const p = getP(it.id); return { id: it.id, name: p?.name || 'Товар', flavor: it.flavor || '', qty: it.qty, price: p?.price || 0 }; });
+    const sub = subtotal(); const hasLoyalty = hasLoyaltyNow();
     const loyaltyDisc = hasLoyalty ? sub * 0.2 : 0;
     const promoDisc = activePromo ? sub * activePromo.discountPercent / 100 : 0;
     const refDisc = currentUserData?.referral_discount_available ? sub * 0.2 : 0;
     const finalDisc = Math.max(promoDisc, loyaltyDisc, refDisc);
     const total = Math.max(0, sub - finalDisc);
-
     const orderId = 'TZ-' + Date.now().toString(36).toUpperCase();
     const username = $('custUsername')?.value.trim() || user.username || 'guest';
     const payLabel = payMethod === 'cash' ? `Наличные (даёт ${fmt(cashAmount)} BYN, сдача ${fmt(Math.max(0, cashAmount - total))} BYN)` : 'Картой';
-
-    try {
-      if (supabase) {
-        await supabase.from('orders').insert({
-          order_id: orderId, user_id: user.id, username,
-          items, total, status: 'new', payment: payLabel
-        });
-        await decreaseStock(items);
-        await completeReferralIfFirstOrder();
-      }
-    } catch(e){ console.warn('[order save]', e); }
-
+    try { if (supabase) { await supabase.from('orders').insert({ order_id: orderId, user_id: user.id, username, items, total, status: 'new', payment: payLabel }); await decreaseStock(items); await completeReferralIfFirstOrder(); } } catch(e){}
     const lines = items.map(i => `• ${i.name}${i.flavor ? ` (${i.flavor})` : ''} ×${i.qty} — ${fmt(i.price * i.qty)} BYN`).join('\n');
     const text = `🛒 Новый заказ ${orderId}\n👤 @${username}\n\n${lines}\n\nСумма: ${fmt(sub)} BYN\n${finalDisc > 0 ? `Скидка: −${fmt(finalDisc)} BYN\n` : ''}Итого: ${fmt(total)} BYN\nОплата: ${payLabel}`;
-
     const url = `https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`;
-    try {
-      if (tg?.openTelegramLink) tg.openTelegramLink(url);
-      else window.open(url, '_blank');
-    } catch(e){ window.location.href = url; }
-
-    cart = {}; activePromo = null;
-    save(); updateCount(); updateCartUI();
-    closeConfirmOrder(); closeAll();
-    showToast('Заказ отправлен ✓');
+    try { if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); } catch(e){ window.location.href = url; }
+    cart = {}; activePromo = null; save(); updateCount(); updateCartUI(); closeConfirmOrder(); closeAll(); showToast('Заказ отправлен ✓');
   }
   window.sendOrderToTG = sendOrderToTG;
 
-  // ===== Init =====
-  load();
-  try { favorites = new Set(JSON.parse(safeGet('tz_favorites') || '[]')); } catch(e){}
-  updateCount();
-  renderProducts();
-  initSupabase(() => {
-    loadStock().then(() => { renderProducts(); });
-    initUserAndReferral();
-  });
+  load(); try { favorites = new Set(JSON.parse(safeGet('tz_favorites') || '[]')); } catch(e){}
+  updateCount(); renderProducts();
+  initSupabase(() => { loadStock().then(() => { renderProducts(); }); initUserAndReferral(); });
 })();
 </script>
 </body>
