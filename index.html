@@ -75,6 +75,7 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .product.out:hover{transform:none;border-color:var(--bd)}
 .product-img{aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:var(--bg2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .product-img img{width:100%;height:100%;object-fit:contain;padding:4px}
+.product-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;opacity:.3;pointer-events:none}
 .badge{position:absolute;top:8px;left:8px;z-index:2;padding:4px 9px;border-radius:999px;font-size:9px;font-weight:700;background:var(--grad);color:#fff;text-transform:uppercase}
 .badge.out{background:linear-gradient(135deg,#666,#444);top:auto;bottom:8px;left:8px}
 .product-cat{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
@@ -237,19 +238,14 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .product-admin-btn{background:var(--grad);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:12px}
 .product-admin-item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
 .product-admin-thumb{width:58px;height:58px;object-fit:cover;border-radius:8px;background:var(--bg2);flex-shrink:0}
-.product-admin-meta{flex:1;min-width:0;font-size:12px}
-.product-admin-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
-.product-admin-actions{display:flex;gap:6px;flex-shrink:0}
-.product-admin-actions button{padding:7px 9px;border-radius:7px;background:var(--bg2);color:var(--txt);font-size:11px;border:1px solid var(--bd)}
+.product-admin-meta{flex:1;min-width:0;font-size:12px}.product-admin-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.product-admin-actions{display:flex;gap:6px;flex-shrink:0}.product-admin-actions button{padding:7px 9px;border-radius:7px;background:var(--bg2);color:var(--txt);font-size:11px;border:1px solid var(--bd)}
 .product-form{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
 .product-form label{display:block;font-size:11px;color:var(--mut);margin:10px 0 5px}
 .product-form input,.product-form textarea,.product-form select{width:100%;padding:11px;background:var(--bg2);border:1px solid var(--bd);border-radius:9px;color:var(--txt);font:13px Inter,sans-serif;outline:none}
-.product-form textarea{min-height:75px;resize:vertical}
-.product-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.product-form .form-actions{display:flex;gap:8px;margin-top:14px}
-.product-form .form-actions button{flex:1;padding:11px;border-radius:9px;font-weight:700}
-.product-form .save-product{background:var(--grad);color:white}
-.product-form .cancel-product{background:var(--bg2);color:var(--mut);border:1px solid var(--bd)}
+.product-form textarea{min-height:75px;resize:vertical}.product-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-form .form-actions{display:flex;gap:8px;margin-top:14px}.product-form .form-actions button{flex:1;padding:11px;border-radius:9px;font-weight:700}
+.product-form .save-product{background:var(--grad);color:white}.product-form .cancel-product{background:var(--bg2);color:var(--mut);border:1px solid var(--bd)}
 @media(max-width:420px){.product-admin-item{align-items:flex-start}.product-admin-actions{flex-direction:column}.product-form .form-grid{grid-template-columns:1fr}}
 .toast{position:fixed;bottom:calc(20px + var(--sb));left:50%;transform:translate(-50%,120px);background:var(--grad);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:13px;z-index:500;transition:transform .35s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 15px 40px -10px rgba(255,77,210,.5);pointer-events:none}
 .toast.show{transform:translate(-50%,0)}
@@ -568,7 +564,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
     return many;
   }
-
   function lockScroll(){ document.body.classList.add('lock'); }
   function unlockScroll(){ if (!document.querySelector('.modal.open, .drawer.open')) document.body.classList.remove('lock'); }
 
@@ -591,7 +586,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     try { if (tg?.openLink) tg.openLink(url); else window.open(url, '_blank'); } catch(e) { window.location.href = url; }
   }
   window.openYandexMaps = openYandexMaps;
-
   function goToSales() {
     curCat = 'sale';
     document.querySelectorAll('#catFilters .filter').forEach(x => x.classList.remove('active'));
@@ -638,7 +632,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       if (s.activePromo) activePromo = s.activePromo;
     } catch(e){}
   }
-
   function haptic(t='light'){ try { tg?.HapticFeedback?.impactOccurred(t); } catch(e){} }
   function showToast(msg, isErr=false){
     try {
@@ -647,12 +640,10 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       clearTimeout(t._timer); t._timer = setTimeout(() => t.classList.remove('show'), 3000);
     } catch(e){}
   }
-
   function getStatus(count) {
     if (count === 0) return { icon:'👤', name:'Новичок', color:'#b8a2d6' };
     return HIERARCHY[Math.min(count - 1, HIERARCHY.length - 1)];
   }
-
   function stockKey(id, flavor){ return `${id}|${flavor||''}`; }
   function getStock(id, flavor){ const key = stockKey(id, flavor); return key in stockCache ? stockCache[key] : null; }
   function getProductTotalStock(p){
@@ -680,11 +671,9 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       }));
     } catch(e){ console.warn('[products] fallback local', e.message); }
   }
-
   function escapeProductText(value){
     return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
-
   function editProduct(id){
     const product = id == null ? null : P.find(x => Number(x.id) === Number(id));
     editingProductId = product ? Number(product.id) : null;
@@ -777,36 +766,31 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   }
   window.migrateOldProducts = migrateOldProducts;
 
-    async function renderAdmin(){
-    $('adminContent').innerHTML = '<p style="text-align:center;padding:20px;color:var(--mut)">Загрузка...</p>';
-    if (!supabase) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--err)">Supabase не подключён</p>'; return; }
-    try {
-      const { data, error } = await supabase.from('orders').select('*').order('created_at', { ascending:false });
-      if (error || !data) { $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${error?.message||'Ошибка'}</p>`; return; }
-      if (!data.length) { $('adminContent').innerHTML = '<p style="text-align:center;color:var(--mut)">Заказов нет</p>'; return; }
-      const statusLabel = s => s === 'confirmed' ? 'Выполнен' : s === 'cancelled' ? 'Отменён' : 'Новый';
-      $('adminContent').innerHTML = data.map(o => {
-        const actions = [];
-        if (o.status === 'new'){
-          actions.push(`<button class="btn-confirm" onclick="confirmOrder('${o.order_id}')">✓ Подтвердить</button>`);
-          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">✕ Отменить</button>`);
-        } else if (o.status === 'confirmed'){
-          actions.push(`<button class="btn-cancel" onclick="cancelOrder('${o.order_id}')">↩ Вернуть</button>`);
-        }
-        return `
-        <div class="admin-card">
-          <div class="admin-head">
-            <div><b style="color:var(--acc)">${o.order_id}</b><br><span class="admin-user">@${o.username} (ID: ${o.user_id})</span><br><span class="admin-user">${new Date(o.created_at).toLocaleString('ru-RU')}</span></div>
-            <span class="order-status ${o.status}">${statusLabel(o.status)}</span>
-          </div>
-          <div class="admin-items">${(o.items||[]).map(i => `▪️ ${i.name}${i.flavor?` (${i.flavor})`:''} ×${i.qty}`).join('<br>')}</div>
-          <div class="admin-foot">
-            <span>Итого: ${fmt(o.total)} BYN</span>
-            <div class="admin-actions">${actions.join('')}</div>
-          </div>
-        </div>`;
-      }).join('');
-    } catch(e){ $('adminContent').innerHTML = `<p style="color:var(--err);text-align:center">${e.message}</p>`; }
+  async function renderProductAdmin(){
+    const root = $('adminContent'); if (!root) return;
+    if (!ADMIN_IDS.includes(Number(user.id))) { root.innerHTML = '<p style="color:var(--err)">Нет доступа</p>'; return; }
+    root.innerHTML = '<p style="text-align:center;color:var(--mut)">Загрузка товаров…</p>';
+    await loadProducts();
+    const items = P.map(p => `<div class="product-admin-item">
+      <img class="product-admin-thumb" src="${escapeProductText(p.image_url || `images/product${p.id}.jpg`)}" onerror="this.style.visibility='hidden'" alt="">
+      <div class="product-admin-meta"><b>${escapeProductText(p.name)}</b><span>${fmt(p.price)} BYN · ${escapeProductText(CAT_NAMES[p.cat] || p.cat || 'Без категории')}</span></div>
+      <div class="product-admin-actions"><button type="button" onclick="editProduct(${Number(p.id)})">Изменить</button><button type="button" onclick="deleteProduct(${Number(p.id)})">Удалить</button></div>
+    </div>`).join('');
+    root.innerHTML = `
+      <div class="product-admin-toolbar"><span style="font-size:12px;color:var(--mut)">Товаров: ${P.length}</span><div style="display:flex;gap:6px;flex-wrap:wrap">${productsTableEmpty ? '<button class="product-admin-btn" type="button" onclick="migrateOldProducts()">Перенести старый каталог</button>' : ''}<button class="product-admin-btn" type="button" onclick="editProduct()">＋ Добавить товар</button></div></div>
+      <form id="productEditor" class="product-form hidden" onsubmit="saveProduct(event)">
+        <b id="productFormTitle">Новый товар</b>
+        <label>Название *</label><input id="productName" required maxlength="120" placeholder="Название товара">
+        <div class="form-grid"><div><label>Цена (BYN) *</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div><label>Старая цена</label><input id="productOldPrice" type="number" min="0" step="0.01"></div></div>
+        <div class="form-grid"><div><label>Категория</label><select id="productCat"><option value="pod">Под-система</option><option value="liquid">Жидкость</option><option value="disposable">Одноразка</option><option value="snus">Снюс</option><option value="kofein">Кофеин</option><option value="consumables">Расходник</option><option value="tobacco">Табак</option></select></div><div><label>Бренд</label><input id="productBrand" placeholder="Бренд"></div></div>
+        <label>Описание</label><textarea id="productDesc" placeholder="Описание товара"></textarea>
+        <label>Вкусы / варианты (каждый с новой строки)</label><textarea id="productFlavors" placeholder="Вариант 1&#10;Вариант 2"></textarea>
+        <label>Фотография товара (до 8 МБ)</label><input id="productImage" type="file" accept="image/*">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px"><label><input id="productNew" type="checkbox"> Новинка</label><label><input id="productFeatured" type="checkbox"> Хит</label><label><input id="productSale" type="checkbox"> Скидка</label></div>
+        <div class="form-actions"><button class="save-product" type="submit">Сохранить товар</button><button class="cancel-product" type="button" onclick="closeProductEditor()">Отмена</button></div>
+      </form>
+      ${items || '<p style="text-align:center;color:var(--mut);padding:20px">Товаров пока нет</p>'}
+      <p style="font-size:10px;color:var(--mut);line-height:1.5;margin-top:14px">Фотографии загружаются в Supabase Storage, каталог — в таблицу products.</p>`;
   }
 
   async function loadStock(){
@@ -985,7 +969,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     document.querySelectorAll('#catFilters .filter').forEach(x => x.classList.remove('active'));
     b.classList.add('active'); curCat = b.dataset.cat; renderProducts();
   });
-
   $('brandFilters')?.addEventListener('click', e => {
     const b = e.target.closest('[data-brand]'); if (!b) return;
     const was = b.classList.contains('active');
@@ -1028,13 +1011,10 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     updateCartUI(); $('cartDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll();
   }
   window.openCart = openCart;
-
   function openProfile(){ if (!isTG) return showToast('Открой через Telegram', true); closeAll(); renderProfile(); $('profileDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
   window.openProfile = openProfile;
-
   function openPromos(){ closeAll(); renderPromos(); $('promosDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll(); }
   window.openPromos = openPromos;
-
   function openAdmin(){
     if (!ADMIN_IDS.includes(Number(user.id))) { showToast('Нет доступа', true); return; }
     closeAll(); adminTab = 'orders';
@@ -1042,14 +1022,12 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     renderAdmin(); $('adminDrawer')?.classList.add('open'); $('overlay')?.classList.add('open'); lockScroll();
   }
   window.openAdmin = openAdmin;
-
   function switchAdminTab(tab){
     adminTab = tab;
     document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
     if (tab === 'orders') renderAdmin(); else if (tab === 'stock') renderStock(); else if (tab === 'products') renderProductAdmin();
   }
   window.switchAdminTab = switchAdminTab;
-
   function closeAll(){
     ['cartDrawer','profileDrawer','promosDrawer','adminDrawer'].forEach(id => $(id)?.classList.remove('open'));
     $('overlay')?.classList.remove('open'); unlockScroll();
@@ -1381,7 +1359,6 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     $('flavorModal')?.classList.add('open'); lockScroll();
   }
   window.openFlavorModal = openFlavorModal;
-
   function closeModal(){ $('flavorModal')?.classList.remove('open'); modalPid = null; modalFlavor = null; unlockScroll(); }
   window.closeModal = closeModal;
 
@@ -1415,7 +1392,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
   function toggleConfirmBtn(){ const cb = $('confirmCheckbox'); const btn = $('confirmSendBtn'); if (btn) btn.classList.toggle('active', !!cb?.checked); }
   window.toggleConfirmBtn = toggleConfirmBtn;
 
-  // ===== Отправка заказа + старый красивый формат менеджеру =====
+  // ===== Отправка заказа + рабочий формат =====
   async function sendOrderToTG(){
     const cb = $('confirmCheckbox'); if (!cb?.checked) return;
     const items = Object.values(cart).map(it => {
@@ -1430,37 +1407,24 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     const finalDisc = Math.max(promoDisc, loyaltyDisc, refDisc);
     const total = Math.max(0, sub - finalDisc);
     const orderId = 'TZ-' + Date.now().toString(36).toUpperCase();
-    const username = $('custUsername')?.value.trim().replace(/^@/, '') || user.username || 'guest';
+    const username = $('custUsername')?.value.trim() || user.username || 'guest';
     const payLabel = payMethod === 'cash' ? `наличными (даёт ${fmt(cashAmount)} BYN, сдача ${fmt(Math.max(0, cashAmount - total))} BYN)` : 'картой';
 
-    // Сохранение в Supabase
     try {
       if (supabase) {
-        const { error } = await supabase.from('orders').insert({
-          order_id: orderId,
-          user_id: user.id || 0,
-          username: username,
-          items: items,
-          total: total,
-          status: 'new',
-          payment: payLabel
+        await supabase.from('orders').insert({
+          order_id: orderId, user_id: user.id, username,
+          items, total, status: 'new', payment: payLabel
         });
-        if (error) console.warn('[order insert error]', error);
         await decreaseStock(items);
         await completeReferralIfFirstOrder();
       }
     } catch(e){ console.warn('[order save]', e); }
 
-    // Старый красивый формат сообщения
     const now = new Date();
     const dateStr = now.toLocaleDateString('ru-RU') + ' в ' + now.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-    let lines = '';
-    for (const i of items) {
-      const fl = i.flavor ? ` (${i.flavor})` : '';
-      lines += `▪️ ${i.name}${fl}\n   ${fmt(i.price)} BYN × ${i.qty} = ${fmt(i.price * i.qty)} BYN\n`;
-    }
-    const msg =
-`🛒 ЗАКАЗ TRAHAN ZIZHKA
+    const lines = items.map(i => `▪️ ${i.name}${i.flavor ? ` (${i.flavor})` : ''}\n   ${fmt(i.price)} BYN × ${i.qty} = ${fmt(i.price * i.qty)} BYN`).join('\n');
+    const text = `🛒 ЗАКАЗ TRAHAN ZIZHKA
 
 📅 ${dateStr}
 👤 @${username}
@@ -1468,6 +1432,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 
 📋 Товары:
 ${lines}
+
 💰 Сумма: ${fmt(sub)} BYN
 ${finalDisc > 0 ? `💸 Скидка: −${fmt(finalDisc)} BYN\n` : ''}💜 Итого: ${fmt(total)} BYN
 
@@ -1475,7 +1440,7 @@ ${finalDisc > 0 ? `💸 Скидка: −${fmt(finalDisc)} BYN\n` : ''}💜 Ит
 
 ✅ Подтверждаю!`;
 
-    const url = `https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`;
+    const url = `https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`;
     try { if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank'); } catch(e){ window.location.href = url; }
 
     cart = {}; activePromo = null;
@@ -1485,8 +1450,7 @@ ${finalDisc > 0 ? `💸 Скидка: −${fmt(finalDisc)} BYN\n` : ''}💜 Ит
   }
   window.sendOrderToTG = sendOrderToTG;
 
-  load();
-  try { favorites = new Set(JSON.parse(safeGet('tz_favorites') || '[]')); } catch(e){}
+  load(); try { favorites = new Set(JSON.parse(safeGet('tz_favorites') || '[]')); } catch(e){}
   updateCount(); renderProducts();
   initSupabase(() => { loadStock().then(() => { renderProducts(); }); initUserAndReferral(); });
 })();
