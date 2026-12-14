@@ -134,7 +134,6 @@ header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:r
 .product.out:hover{transform:none;border-color:var(--bd)}
 .product-img{aspect-ratio:1;border-radius:12px;margin-bottom:12px;background:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .product-img img{width:100%;height:100%;object-fit:contain;padding:4px}
-.product-img .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;opacity:.3;pointer-events:none}
 .badge{position:absolute;top:8px;left:8px;z-index:2;padding:4px 9px;border-radius:999px;font-size:9px;font-weight:700;background:var(--grad);color:#fff;text-transform:uppercase}
 .badge.out{background:linear-gradient(135deg,#666,#444);top:auto;bottom:8px;left:8px}
 .product-cat{font-size:10px;color:var(--acc);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
@@ -426,7 +425,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
 <section class="hero">
   <div>
     <h1>Вкус, который <span class="grad">взорвёт</span> рецепторы</h1>
-    <p>Жидкости, снюс, одноразки и расходники. Быстрая доставка по Минску. Оформление через менеджера в Telegram.</p>
+    <p>Жидкости, снюс, одноразки, табак и расходники. Быстрая доставка по Минску. Оформление через менеджера в Telegram.</p>
     <div class="hero-btns">
       <button class="btn btn-primary" onclick="document.getElementById('catalog').scrollIntoView()">Смотреть каталог →</button>
     </div>
@@ -473,6 +472,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
       <button class="filter" data-cat="snus">Снюс</button>
       <button class="filter" data-cat="kofein">Кофеин</button>
       <button class="filter" data-cat="consumables">Расходники</button>
+      <button class="filter" data-cat="tobacco">🚬 Табак</button>
       <button class="filter" data-cat="sale">🔥 Скидки</button>
       <button class="filter" data-cat="favorites">❤️ Избранное</button>
     </div>
@@ -615,12 +615,41 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:102,name:"🧪 Bjorn Сон Призрака",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Ледяная клубника личи 🍓🧊","Манго со льдом 🥭🧊","Ананас манго 🍍🥭","Кислое яблоко 🍏","Яблоко персик 🍎🍑"],desc:"30мл"},
     {id:108,name:"🧪 Bjorn Zloy V2.0",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Виноград мармелад маршмеллоу 🍇🍬🍡","Смородина малина яблоко 🫐🍓🍎","Ваниль вишня 🍦🍒","Яблоко виноград 🍎🍇","Мохито 🍋🌿🫧","Ягодный напиток 🫐🍓🥤","Энергетик монстер ⚡🖤"],desc:"60mg, 30мл"},
     {id:118,name:"🧪 Bjorn Joker 🃏",price:20,cat:"liquid",brand:"bjorn",flavors:["Клубника банан 🍓🍌","Кола вишня 🥤🍒","Черника мята 🫐🌿","Энергетик ⚡","Вишня клюква 🍒🫐"],desc:"80 мг, 30мл"},
-    {id:601,name:"🧪 Bjorn Headshot",price:20,cat:"liquid",brand:"bjorn",isNew:true,flavors:["Банан с кислинкой 🍌🍋","Дыня клюква 🍈🫐","Киви арбуз 🥝🍉","Клубника с кислинкой 🍓🍋","Малина клюква 🍓🫐","Нектарин вишня 🍑🍒","Черника брусника 🫐","Яблочный скитлс 🍏🍬"],desc:"100 мг, 30мл"},
+    
+    // Обновленный Headshot по скрину
+    {id:601,name:"🧪 Bjorn Headshot",price:20,cat:"liquid",brand:"bjorn",isNew:true,flavors:[
+      "Банан с кислинкой",
+      "Гранат мандарин",
+      "Грейпфрут сибирские ягоды",
+      "Дыня клюква",
+      "Ежевика с кислинкой",
+      "Киви арбуз",
+      "Клубника с кислинкой",
+      "Малина клюква",
+      "Нектарин вишня",
+      "Черника брусника",
+      "Яблочный скитлс"
+    ],desc:"100 мг, 30мл"},
+
     {id:111,name:"🧪 Anima Love Zombie",price:17,cat:"liquid",brand:"anima",flavors:["Яблоко виноград 🍎🍇","Клубничный леденец 🍓🍬","Клубника банан 🍓🍌","Малина с кислинкой 🍓","Арбузный Бабл гам 🍉🫧","Алоэ виноград 🌵🍇"],desc:"60mg, 30мл"},
     {id:114,name:"🧪 Anima Love Sour",price:16,cat:"liquid",brand:"anima",flavors:["Кислая черника апельсин 🫐🍊🍋","Кислый зеленый виноград 🍇🍋","Дыня черника 🍈🫐","Кислые ягодные червячки 🪱🍋","Кислый скитлс 🍬🍋","Клубника банан 🍓🍌","Морс из диких ягод 🫐🍓","Смородиновый лимонад 🫐🍋","Энергетик малина ⚡🍓"],desc:"50mg, 30мл"},
     {id:117,name:"🧪 Anima Love Killer",price:17,cat:"liquid",brand:"anima",flavors:["Арбузный смузи 🍉🥤","Банан клубника 🍌🍓","Виноград вишня 🍇🍒","Вишневая газировка 🍒🫧","Клубничный коктейль 🍓🍹","Чернично-малиновые червячки 🫐🍓🪱","Яблочный лимонад 🍎🍋","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
     {id:119,name:"🧪 Anima Love Phobia",price:17,cat:"liquid",brand:"anima",flavors:["Вишневый скитлс 🍒🍬","Дикие ягоды 🫐🍓","Кислые ягодные червячки 🪱🍋","Клубнично-банановый фреш 🍓🍌🥤","Морс из домашних ягод 🫐🍓","Ред Булл малина ⚡🍓","Ред Булл со льдом ⚡🧊","Смородина лимонад 🫐🍋","Фруктовый скитлс 🍬🍊","Ягодный Ред Булл ⚡🫐"],desc:"70мг, 30мл"},
-    {id:133,name:"🧪 Anima Love",price:16,cat:"liquid",brand:"anima",flavors:["Дыня черника 🍈🫐","Кислые ягодные червячки 🪱🍋","Кислый скитлс 🍬🍋","Клубника банан 🍓🍌","Морс из диких ягод 🫐🍓","Смородиновый лимонад 🫐🍋","Энергетик малина ⚡🍓"],desc:"50 мг, 30мл"},
+    
+    // Обновленный Anima Love по последнему скрину
+    {id:133,name:"🧪 Anima Love",price:16,cat:"liquid",brand:"anima",flavors:[
+      "Вишневый сок",
+      "Кислые ягодные червячки",
+      "Кислый скитлс",
+      "Клубника банан",
+      "Ледяной виноград",
+      "Морозные лесные ягоды",
+      "Морозный ред булл",
+      "Морс из диких ягод",
+      "Энергетик малина",
+      "Энергетик ягоды"
+    ],desc:"50 мг, 30мл"},
+
     {id:104,name:"🧪 Злая Монашка",price:18,cat:"liquid",brand:"злая монашка",flavors:["Энергетик арбуз ⚡🍉","Жвачка арбуз 🫧🍉","Пина колада 🍹🥥","Клубнично ежевичный морс 🍓🫐","Доктор Пеппер черешня 🥤🍒","Клубника личи 🍓🥭"],desc:"70mg, 30мл"},
     {id:120,name:"🧪 Злая Монашка Ice",price:18,cat:"liquid",brand:"злая монашка",flavors:["Клубника арбуз лед 🍓🍉🧊","Морс из красных ягод лед 🍓🧊","Смородиновый мармелад лед 🫐🍬🧊"],desc:"70 мг, 30мл"},
     {id:127,name:"🧪 Злая Монашка Buble",price:18,cat:"liquid",brand:"злая монашка",flavors:["Арбузная конфета 🍉🍬","Вишневый тик-так 🍒🍬","Кислый скитлс черешня 🍒🍬🍋","Клубничный бабл-гам 🍓🫧","Смородиновый холлс 🫐🍬","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
@@ -631,28 +660,20 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:115,name:"🧪 Злая Лабуба Extra Hard",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"злая лабуба",flavors:["Мятная жвачка 🌿🫧","Фруктовые леденцы 🍬🍊"],desc:"70 мг, 30мл"},
     {id:125,name:"🧪 Monster Hardcore",price:16,cat:"liquid",brand:"monster",flavors:["Смородиновый коктейль 🫐🥤","Фруктовый коктейль 🍓🥭🍍"],desc:"50 мг, 30мл"},
     {id:126,name:"🧪 Monster Iceberg",price:16,cat:"liquid",brand:"monster",flavors:["Арбузный фреш 🍉🥤","Вишневый смузи 🍒🥤","Ледяные ягоды 🧊🫐🍓","Ментоловый спрайт 🌿🧊🫧","Клубничный коктейль 🍓🥤","Розовый лимонад 🌸🍋🥤","Смородиновый смузи 🫐🥤"],desc:"50 мг, 30мл"},
-   {
-  id: 128,
-  name: "🧪 Самоубийца Danger",
-  price: 20,
-  cat: "liquid",
-  brand: "самоубийца",
-  flavors: [
-    "Виноград смородина мята",
-    "Вишневый холлс",
-    "Вишня виноград",
-    "Зеленый скитлс",
-    "Земляничный спрайт",
-    "Классический энергетик",
-    "Мармеладный энергетик",
-    "Ягодная жвачка",
-    "Арбузно-дынный фреш",
-    "Кола лесные ягоды",
-    "Клубника ежевика мята",
-    "Энергетик персик"
-  ],
-  desc: "100 мг, 30мл"
-},
+    {id:128,name:"🧪 Самоубийца Danger",price:20,cat:"liquid",brand:"самоубийца",flavors:[
+      "Виноград смородина мята",
+      "Вишневый холлс",
+      "Вишня виноград",
+      "Зеленый скитлс",
+      "Земляничный спрайт",
+      "Классический энергетик",
+      "Мармеладный энергетик",
+      "Ягодная жвачка",
+      "Арбузно-дынный фреш",
+      "Кола лесные ягоды",
+      "Клубника ежевика мята",
+      "Энергетик персик"
+    ],desc:"100 мг, 30мл"},
     {id:81,name:"🧪 Монашка Hotspot",price:18,cat:"liquid",brand:"hotspot , монашка",flavors:["Мармеладные червячки 🍬🪱","Ледяной энергетик ⚡🧊","Вишня ледяной лайм 🍒🧊🍋","Кислый ленточки вишня черника 🎀🍒🫐","Кислые клубничный чупа чупс 🍓🍭","Кислый скитлс малина ананас 🍬🍓🍍","Клубника лайм 🍓🍋","Манго черная смородина 🥭🫐","Морозные лесные ягоды 🧊🫐🍓"],desc:"30мл"},
     {id:106,name:"🧪 Hotspot x Podonki 60 мг",price:15,cat:"liquid",brand:"hotspot , podonki",flavors:["Освежающий лимонад лайм мята 🍋🌿❄️","Холодное яблоко 🍎🧊","Холодный арбуз 🍉🧊"],desc:"60мг"},
     {id:201,name:"🧪 Hotspot Don't Chew It 60 мг",price:14,cat:"liquid",brand:"hotspot",flavors:["Жвачка ледяная вишня 🫧🍒🧊","Жвачка маракуйя 🫧🥭"],desc:"60мг"},
@@ -673,11 +694,23 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {id:98,name:"🔧 Испаритель на Pasito 50-65 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"50-65 ват"},
     {id:99,name:"🔧 Испаритель на Pasito 70-90 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"70-90 ват"},
     {id:121,name:"🔧 Испаритель Voopoo V.THRU 0.4 Ом",price:13,cat:"consumables",brand:"voopoo",flavors:[],desc:"0.4 Ом"},
-    {id:51,name:"🔧 Никобустер Salt (+20мг на 30 мл)",price:3,cat:"consumables",brand:"jord",flavors:[],desc:"Для миксовки"}
+    {id:51,name:"🔧 Никобустер Salt (+20мг на 30 мл)",price:3,cat:"consumables",brand:"jord",flavors:[],desc:"Для миксовки"},
+
+    // ===== НОВЫЕ СИГАРЕТЫ (ТАБАК) =====
+    {id:801,name:"🚬 Marlboro Gold Selected",price:15,cat:"tobacco",brand:"marlboro",flavors:["3 блока (30 пачек)","KING SIZE"],desc:"Сигареты"},
+    {id:802,name:"🚬 Marlboro Premium Black",price:15,cat:"tobacco",brand:"marlboro",flavors:["2 блока (20 пачек)","KING SIZE"],desc:"Сигареты"},
+    {id:803,name:"🚬 Marlboro Classic",price:15,cat:"tobacco",brand:"marlboro",flavors:["2 блока (20 пачек)","KING SIZE"],desc:"Сигареты"},
+    {id:804,name:"🚬 Winston Red",price:13,cat:"tobacco",brand:"winston",flavors:["3 блока (30 пачек)","KING SIZE"],desc:"Сигареты"},
+    {id:805,name:"🚬 Winston Blue",price:13,cat:"tobacco",brand:"winston",flavors:["1 блок (10 пачек)","Compact"],desc:"Сигареты"},
+    {id:806,name:"🚬 Winston XS Xpression (Капсула-ментол)",price:14,cat:"tobacco",brand:"winston",flavors:["2.8 блока (28 пачек)","XS"],desc:"С капсулой"},
+    {id:807,name:"🚬 Winston XS Impulse (Капсула-ягодная)",price:14,cat:"tobacco",brand:"winston",flavors:["4.9 блока (49 пачек)","XS"],desc:"С капсулой"},
+    {id:808,name:"🚬 Parliament Diamond (Шоколад)",price:16,cat:"tobacco",brand:"parliament",flavors:["1 блок (10 пачек)","KING SIZE"],desc:"Сигареты"},
+    {id:809,name:"🚬 Parliament Aqua Blue Artist",price:15,cat:"tobacco",brand:"parliament",flavors:["1 блок (10 пачек)","compact"],desc:"Сигареты"},
+    {id:810,name:"🚬 Camel Blue",price:14,cat:"tobacco",brand:"camel",flavors:["3 блока (30 пачек)","KING SIZE"],desc:"Сигареты"}
   ];
 
-  const CAT_NAMES = {liquid:'Жидкость',disposable:'Одноразка',pod:'Под-система',snus:'Снюс',kofein:'Кофеин',consumables:'Расходник'};
-  const CAT_EMOJI = {liquid:'💧',disposable:'💨',pod:'📱',snus:'🥫',kofein:'☕',consumables:'🔧'};
+  const CAT_NAMES = {liquid:'Жидкость',disposable:'Одноразка',pod:'Под-система',snus:'Снюс',kofein:'Кофеин',consumables:'Расходник',tobacco:'Табак'};
+  const CAT_EMOJI = {liquid:'💧',disposable:'💨',pod:'📱',snus:'🥫',kofein:'☕',consumables:'🔧',tobacco:'🚬'};
 
   const $ = id => document.getElementById(id);
   const fmt = n => Number(n).toFixed(2).replace('.',',');
@@ -940,7 +973,7 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         <b id="productFormTitle">Новый товар</b>
         <label>Название *</label><input id="productName" required maxlength="120" placeholder="Название товара">
         <div class="form-grid"><div><label>Цена (BYN) *</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div><label>Старая цена</label><input id="productOldPrice" type="number" min="0" step="0.01"></div></div>
-        <div class="form-grid"><div><label>Категория</label><select id="productCat"><option value="pod">Под-система</option><option value="liquid">Жидкость</option><option value="disposable">Одноразка</option><option value="snus">Снюс</option><option value="kofein">Кофеин</option><option value="consumables">Расходник</option></select></div><div><label>Бренд</label><input id="productBrand" placeholder="Бренд"></div></div>
+        <div class="form-grid"><div><label>Категория</label><select id="productCat"><option value="pod">Под-система</option><option value="liquid">Жидкость</option><option value="disposable">Одноразка</option><option value="snus">Снюс</option><option value="kofein">Кофеин</option><option value="consumables">Расходник</option><option value="tobacco">Табак</option></select></div><div><label>Бренд</label><input id="productBrand" placeholder="Бренд"></div></div>
         <label>Описание</label><textarea id="productDesc" placeholder="Описание товара"></textarea>
         <label>Вкусы / варианты (каждый с новой строки)</label><textarea id="productFlavors" placeholder="Вариант 1&#10;Вариант 2"></textarea>
         <label>Фотография товара (до 8 МБ)</label><input id="productImage" type="file" accept="image/*">
@@ -1140,10 +1173,8 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
           ${outBadge}
           ${saleBadge}
           <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" aria-label="Избранное">${isFav?'❤️':'🤍'}</button>
-            <div class="product-img">
+          <div class="product-img">
             <img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
-            
-          
           </div>
           <div class="product-cat">${CAT_NAMES[p.cat]}</div>
           <h3>${p.name}</h3>
@@ -1617,11 +1648,10 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
         const qty = stockCache[stockKey(p.id, '')];
         const val = qty === undefined ? '' : qty;
         const ph = qty === undefined ? '∞' : '0';
-        const cls = qty === 0 ? 'stock-out' : '';
         html += `<div class="stock-product">
           <div class="stock-product-name">${p.name}</div>
-          <div class="stock-row ${cls}">
-            <span class="stock-flavor">(без вкуса)</span>
+          <div class="stock-row ${qty===0?'stock-out':''}">
+            <span class="stock-flavor">Без вкуса (общий остаток)</span>
             <input type="number" class="stock-input" min="0" value="${val}" placeholder="${ph}" data-pid="${p.id}" data-flavor="" onchange="updateStockFromInput(this)">
           </div>
         </div>`;
@@ -1630,391 +1660,223 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     $('adminContent').innerHTML = html;
   }
 
-  function updateStockFromInput(el){
-    const pid = parseInt(el.dataset.pid);
-    const flavor = el.dataset.flavor;
-    updateStock(pid, flavor, el.value);
-  }
-
-  async function updateStock(productId, flavor, value){
+  async function updateStockFromInput(el){
+    const pid = Number(el.dataset.pid);
+    const flavor = el.dataset.flavor || '';
+    const val = el.value.trim();
+    const qty = val === '' ? null : Math.max(0, parseInt(val, 10) || 0);
     if (!supabase) return;
-    const trimmed = String(value).trim();
-    const key = stockKey(productId, flavor);
-    
     try {
-      if (trimmed === ''){
-        await supabase.from('stock').delete().eq('product_id', productId).eq('flavor', flavor);
-        delete stockCache[key];
-        showToast('Безлимит ✓');
-      } else {
-        const num = Math.max(0, parseInt(trimmed) || 0);
-        const { data: existing } = await supabase.from('stock').select('id').eq('product_id', productId).eq('flavor', flavor).maybeSingle();
-        if (existing){
-          await supabase.from('stock').update({ quantity: num }).eq('id', existing.id);
-        } else {
-          await supabase.from('stock').insert({ product_id: productId, flavor, quantity: num });
-        }
-        stockCache[key] = num;
-        showToast(`Остаток: ${num} шт ✓`);
+      const { data: existing } = await supabase.from('stock').select('*').eq('product_id', pid).eq('flavor', flavor).maybeSingle();
+      if (existing) {
+        await supabase.from('stock').update({ quantity: qty }).eq('id', existing.id);
+      } else if (qty !== null) {
+        await supabase.from('stock').insert({ product_id: pid, flavor, quantity: qty });
       }
+      stockCache[stockKey(pid, flavor)] = qty;
+      showToast('Остаток обновлён ✓');
       renderProducts();
-    } catch(e){
-      showToast('Ошибка: ' + e.message, true);
-    }
+    } catch(e){ showToast('Ошибка склада: ' + e.message, true); }
   }
+  window.updateStockFromInput = updateStockFromInput;
 
   async function confirmOrder(orderId){
     if (!supabase) return;
     try {
-      const { data: order, error: getErr } = await supabase.from('orders').select('*').eq('order_id', orderId).maybeSingle();
-      if (getErr) throw getErr;
-      if (!order) { showToast('Заказ не найден', true); return; }
-
-      await decreaseStock(order.items || []);
-
-      const { error } = await supabase.from('orders').update({ status:'confirmed' }).eq('order_id', orderId);
-      if (error) throw error;
-
-      showToast('Заказ подтверждён, остатки списаны ✓');
-      renderAdmin();
-      renderProducts();
-    } catch(e){ showToast('Ошибка: '+e.message, true); }
+      await supabase.from('orders').update({ status: 'confirmed' }).eq('order_id', orderId);
+      await renderAdmin();
+      showToast('Заказ подтверждён ✓');
+    } catch(e){ showToast('Ошибка: ' + e.message, true); }
   }
+  window.confirmOrder = confirmOrder;
 
   async function cancelOrder(orderId){
     if (!supabase) return;
-    if (!confirm('Отменить заказ? Если он уже подтверждён — остатки вернутся на склад.')) return;
     try {
-      const { data: order, error: getErr } = await supabase.from('orders').select('*').eq('order_id', orderId).maybeSingle();
-      if (getErr) throw getErr;
-      if (!order) { showToast('Заказ не найден', true); return; }
-
-      if (order.status === 'confirmed'){
-        await increaseStock(order.items || []);
+      const { data: o } = await supabase.from('orders').select('*').eq('order_id', orderId).maybeSingle();
+      if (o && o.status === 'confirmed' && o.items) {
+        await increaseStock(o.items);
       }
-
-      const { error } = await supabase.from('orders').update({ status:'cancelled' }).eq('order_id', orderId);
-      if (error) throw error;
-
-      showToast(order.status === 'confirmed' ? 'Возврат оформлен, остатки возвращены ✓' : 'Заказ отменён ✓');
-      renderAdmin();
-      renderProducts();
-    } catch(e){ showToast('Ошибка: '+e.message, true); }
+      await supabase.from('orders').update({ status: 'cancelled' }).eq('order_id', orderId);
+      await renderAdmin();
+      showToast('Заказ отменён');
+    } catch(e){ showToast('Ошибка: ' + e.message, true); }
   }
+  window.cancelOrder = cancelOrder;
 
-  function addToCart(id, flavor){
-    const p = getP(id); if (!p) return;
-    const key = `${id}|${flavor||''}`;
-    const stock = getStock(id, flavor);
-    const current = cart[key]?.qty || 0;
-    if (stock !== null && current >= stock){
-      showToast(`Максимум ${stock} шт`, true);
-      return;
-    }
-    if (cart[key]) cart[key].qty++; else cart[key] = { id, flavor:flavor||'', qty:1 };
-    save(); updateCount(); updateCartUI(); haptic();
-  }
+  function openFlavorModal(pid){
+    const p = getP(pid); if (!p) return;
+    modalPid = pid; modalFlavor = null;
+    const card = $('modalCard');
+    const hasFl = p.flavors?.length > 0;
+    const imgSrc = p.image_url || `images/product${p.id}.jpg`;
+    const flHtml = hasFl ? `
+      <div class="mflavors-label">Выбери вариант / вкус</div>
+      <div class="flavors-list">
+        ${p.flavors.map(f => {
+          const st = getStock(p.id, f);
+          const out = st === 0;
+          return `<button class="flavor-chip ${out?'out':''}" data-flavor="${escapeProductText(f)}" ${out?'disabled':''}>
+            ${escapeProductText(f)}
+            ${st !== null ? `<span class="fl-stock ${out?'out':''}">${out?'нет':st}</span>` : ''}
+          </button>`;
+        }).join('')}
+      </div>` : '';
 
-  function openProductModal(p){
-    if (!p) return;
-    haptic();
-    const totalStock = getProductTotalStock(p);
-    if (totalStock === 0) { showToast('Нет в наличии', true); return; }
+    card.innerHTML = `
+      <div class="modal-img"><img src="${escapeProductText(imgSrc)}" alt="${escapeProductText(p.name)}" onerror="this.style.display='none'"></div>
+      <div class="modal-body">
+        <h3>${escapeProductText(p.name)}</h3>
+        <p style="color:var(--mut);font-size:13px;margin-bottom:12px">${escapeProductText(p.desc||'')}</p>
+        ${flHtml}
+      </div>
+      <div class="modal-foot">
+        <div class="price">${p.price}<small> BYN</small></div>
+        <button class="btn" id="modalAddBtn" disabled>В корзину</button>
+      </div>`;
 
-    const isAdminUser = ADMIN_IDS.includes(user.id);
-    const imgHtml = `<div class="modal-img"><img src="${p.image_url || `images/product${p.id}.jpg`}" alt="${p.name}" onerror="this.style.display='none'"><div class="ph" style="position:absolute;inset:0;display:grid;place-items:center;font-size:52px;opacity:.3">${CAT_EMOJI[p.cat]}</div></div>`;
-    const descHtml = p.desc ? `<p style="color:var(--mut);font-size:12px;margin-top:6px;margin-bottom:10px">${p.desc}</p>` : '';
-
-    modalPid = p.id;
-
-    if (!p.flavors || p.flavors.length === 0){
-      modalFlavor = '';
-      $('modalCard').innerHTML = `
-        ${imgHtml}
-        <div class="modal-body">
-          <h3>${p.name}</h3>
-          ${descHtml}
-        </div>
-        <div class="modal-foot">
-          ${p.isSale && p.oldPrice 
-            ? `<div class="price-block"><span class="old-price">${p.oldPrice}</span><div class="price" style="color:#ff4d6d">${p.price}<small style="color:#ff4d6d">BYN</small></div></div>`
-            : `<div class="price">${p.price}<small>BYN</small></div>`}
-          <button class="btn" onclick="addFromModal()">В корзину</button>
-        </div>`;
-    } else {
-      const availableFlavors = p.flavors.filter(f => {
-        const s = getStock(p.id, f);
-        return s === null || s > 0;
+    const addBtn = $('modalAddBtn');
+    const chips = card.querySelectorAll('.flavor-chip');
+    if (hasFl) {
+      chips.forEach(ch => {
+        ch.onclick = () => {
+          chips.forEach(x => x.classList.remove('sel'));
+          ch.classList.add('sel');
+          modalFlavor = ch.dataset.flavor;
+          addBtn.disabled = false;
+          haptic();
+        };
       });
-
-      if (availableFlavors.length === 0) {
-        showToast('Все вкусы раскуплены', true);
-        return;
-      }
-
-      modalFlavor = availableFlavors.length === 1 ? availableFlavors[0] : null;
-      const needChoose = availableFlavors.length > 1;
-      const firstStock = availableFlavors.length === 1 ? getStock(p.id, availableFlavors[0]) : null;
-      const firstOut = firstStock === 0;
-      const btnDisabled = needChoose || firstOut;
-
-      $('modalCard').innerHTML = `
-        ${imgHtml}
-        <div class="modal-body">
-          <h3>${p.name}</h3>
-          ${descHtml}
-          <div class="mflavors-label">${needChoose ? 'Выбери вкус' : 'Вкус'}</div>
-          <div class="flavors-list" id="flavorsList">
-            ${availableFlavors.map((f,i) => {
-              const stock = getStock(p.id, f);
-              const sel = (!needChoose || (i===0 && availableFlavors.length===1)) && stock !== 0;
-              const stockLabel = isAdminUser && stock !== null ? `<span class="fl-stock">${stock} шт</span>` : '';
-              return `<button class="flavor-chip${sel?' sel':''}" data-flavor="${f}">${f} ${stockLabel}</button>`;
-            }).join('')}
-          </div>
-        </div>
-        <div class="modal-foot">
-          ${p.isSale && p.oldPrice 
-            ? `<div class="price-block"><span class="old-price">${p.oldPrice}</span><div class="price" style="color:#ff4d6d">${p.price}<small style="color:#ff4d6d">BYN</small></div></div>`
-            : `<div class="price">${p.price}<small>BYN</small></div>`}
-          <button class="btn" id="modalAddBtn" onclick="addFromModal()" ${btnDisabled ? 'disabled' : ''}>В корзину</button>
-        </div>`;
-
-      $('flavorsList').onclick = ev => {
-        const chip = ev.target.closest('.flavor-chip'); 
-        if (!chip || chip.disabled) return;
-        $('flavorsList').querySelectorAll('.flavor-chip').forEach(c => c.classList.remove('sel'));
-        chip.classList.add('sel');
-        modalFlavor = chip.dataset.flavor;
-        const btn = $('modalAddBtn');
-        if (btn) btn.disabled = false;
-      };
+    } else {
+      addBtn.disabled = false;
     }
-
-    $('flavorModal').classList.add('open');
+    addBtn.onclick = () => {
+      addToCart(modalPid, modalFlavor);
+      closeModal();
+    };
+    $('flavorModal')?.classList.add('open');
     lockScroll();
   }
-  window.openProductModal = openProductModal;
+  window.openFlavorModal = openFlavorModal;
 
-  $('products')?.addEventListener('click', e => {
-    const favBtn = e.target.closest('[data-fav]');
-    if (favBtn) {
-      e.stopPropagation();
-      toggleFavorite(parseInt(favBtn.dataset.fav));
-      return;
-    }
+  function closeModal(){
+    $('flavorModal')?.classList.remove('open');
+    modalPid = null; modalFlavor = null;
+    unlockScroll();
+  }
+  window.closeModal = closeModal;
+
+  function addToCart(pid, flavor){
+    const p = getP(pid); if (!p) return;
+    if (p.flavors?.length && !flavor) { showToast('Выбери вкус', true); return; }
+    const key = `${pid}|${flavor||''}`;
+    if (!cart[key]) cart[key] = { id: pid, flavor: flavor||'', qty: 0 };
+    cart[key].qty++;
+    save(); updateCount(); haptic();
+    showToast('Добавлено в корзину ✓');
+  }
+  window.addToCart = addToCart;
+
+  document.addEventListener('click', e => {
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) {
       e.stopPropagation();
-      const p = getP(addBtn.dataset.add);
-      if (!p) return;
-      if (p.flavors?.length > 0) {
-        openProductModal(p);
-      } else {
-        const s = getStock(p.id, '');
-        if (s === 0) { showToast('Нет в наличии', true); return; }
-        addToCart(p.id);
-      }
+      const pid = Number(addBtn.dataset.add);
+      const p = getP(pid);
+      if (p && p.flavors?.length) openFlavorModal(pid);
+      else addToCart(pid, '');
+      return;
+    }
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) {
+      e.stopPropagation();
+      toggleFavorite(Number(favBtn.dataset.fav));
       return;
     }
     const card = e.target.closest('.product');
-    if (card) {
-      const p = getP(parseInt(card.dataset.pid));
-      if (p) openProductModal(p);
+    if (card && !e.target.closest('button')) {
+      openFlavorModal(Number(card.dataset.pid));
     }
   });
 
-  function addFromModal(){
-    if (!modalPid) return;
-    const p = getP(modalPid);
-    if (!p) { closeModal(); return; }
-    if (p.flavors?.length > 0 && !modalFlavor) { showToast('Выбери вкус', true); return; }
-    addToCart(modalPid, modalFlavor || '');
-    closeModal();
-  }
-  function closeModal(){ 
-    $('flavorModal')?.classList.remove('open'); 
-    modalPid = null;
-    modalFlavor = null;
-    unlockScroll();
-  }
-
+  // ===== Подтверждение заказа =====
   function openConfirmOrder(){
-    const u = $('custUsername')?.value.trim();
-    if (!u) return showToast('Введи Telegram username', true);
-    
-    if (payMethod === 'cash'){
-      const sub = subtotal();
-      const hasLoyalty = hasLoyaltyNow();
-      const loyaltyDisc = hasLoyalty ? sub * 0.2 : 0;
-      const promoDisc = activePromo ? sub * activePromo.discountPercent / 100 : 0;
-      const refDisc = currentUserData?.referral_discount_available ? sub * 0.2 : 0;
-      const finalDisc = Math.max(promoDisc, loyaltyDisc, refDisc);
-      const total = Math.max(0, sub - finalDisc);
-      
-      if (!cashAmount || cashAmount < total){
-        return showToast('Введи сумму наличными (не меньше итога)', true);
-      }
-    }
-    
+    if (!Object.keys(cart).length) return showToast('Корзина пуста', true);
     $('confirmCheckbox').checked = false;
-    $('confirmSendBtn').classList.remove('active');
-    $('confirmOrderModal').classList.add('open');
+    toggleConfirmBtn();
+    $('confirmOrderModal')?.classList.add('open');
     lockScroll();
   }
-  function closeConfirmOrder(){ 
-    $('confirmOrderModal')?.classList.remove('open'); 
+  window.openConfirmOrder = openConfirmOrder;
+
+  function closeConfirmOrder(){
+    $('confirmOrderModal')?.classList.remove('open');
     unlockScroll();
   }
-  function toggleConfirmBtn(){ $('confirmSendBtn').classList.toggle('active', $('confirmCheckbox').checked); }
+  window.closeConfirmOrder = closeConfirmOrder;
+
+  function toggleConfirmBtn(){
+    const cb = $('confirmCheckbox');
+    const btn = $('confirmSendBtn');
+    if (btn) btn.classList.toggle('active', !!cb?.checked);
+  }
+  window.toggleConfirmBtn = toggleConfirmBtn;
 
   async function sendOrderToTG(){
-    if (!$('confirmCheckbox').checked) return;
-    const username = $('custUsername').value.trim().replace(/^@/,'');
+    const cb = $('confirmCheckbox');
+    if (!cb?.checked) return;
+    const items = Object.values(cart).map(it => {
+      const p = getP(it.id);
+      return { id: it.id, name: p?.name || 'Товар', flavor: it.flavor || '', qty: it.qty, price: p?.price || 0 };
+    });
     const sub = subtotal();
     const hasLoyalty = hasLoyaltyNow();
     const loyaltyDisc = hasLoyalty ? sub * 0.2 : 0;
     const promoDisc = activePromo ? sub * activePromo.discountPercent / 100 : 0;
     const refDisc = currentUserData?.referral_discount_available ? sub * 0.2 : 0;
-    let finalDisc = 0, discLabel = '';
-    const maxD = Math.max(promoDisc, loyaltyDisc, refDisc);
-    if (maxD === promoDisc && promoDisc > 0) { finalDisc = promoDisc; discLabel = 'promo'; }
-    else if (maxD === refDisc && refDisc > 0) { finalDisc = refDisc; discLabel = 'referral'; }
-    else if (loyaltyDisc > 0) { finalDisc = loyaltyDisc; discLabel = 'loyalty'; }
+    const finalDisc = Math.max(promoDisc, loyaltyDisc, refDisc);
     const total = Math.max(0, sub - finalDisc);
 
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('ru-RU');
-    const timeStr = now.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+    const orderId = 'TZ-' + Date.now().toString(36).toUpperCase();
+    const username = $('custUsername')?.value.trim() || user.username || 'guest';
+    const payLabel = payMethod === 'cash' ? `Наличные (даёт ${fmt(cashAmount)} BYN, сдача ${fmt(Math.max(0, cashAmount - total))} BYN)` : 'Картой';
 
-    const orderId = 'TZ-' + Date.now().toString().slice(-6);
-    const orderItems = Object.values(cart).map(i => { const p = getP(i.id); return { id:p.id, name:p.name, flavor:i.flavor, qty:i.qty, price:p.price }; });
-
-    const savedPayMethod = payMethod;
-    const savedCashAmount = cashAmount;
-    const savedPromoCode = activePromo?.code || '';
-    const savedPromoPercent = activePromo?.discountPercent || 0;
-
-    if (supabase && user.id) {
-      try {
+    try {
+      if (supabase) {
         await supabase.from('orders').insert({
           order_id: orderId, user_id: user.id, username,
-          items: orderItems, subtotal: sub, discount: finalDisc, total,
-          promo_code: savedPromoCode || null, status: 'new'
+          items, total, status: 'new', payment: payLabel
         });
-        if (discLabel === 'referral') {
-          await supabase.from('users').update({ referral_discount_available:false }).eq('telegram_id', user.id);
-          if (currentUserData) currentUserData.referral_discount_available = false;
-        }
+        await decreaseStock(items);
         await completeReferralIfFirstOrder();
-      } catch(e){}
-    }
+      }
+    } catch(e){ console.warn('[order save]', e); }
 
-    orders.unshift({ id: orderId, date: now.toISOString(), items: orderItems, total, discount: finalDisc });
-    cart = {};
-    if (activePromo) activePromo = null;
-    payMethod = 'card';
-    cashAmount = 0;
-    save(); updateCartUI(); updateCount(); closeAll(); closeConfirmOrder();
+    const lines = items.map(i => `• ${i.name}${i.flavor ? ` (${i.flavor})` : ''} ×${i.qty} — ${fmt(i.price * i.qty)} BYN`).join('\n');
+    const text = `🛒 Новый заказ ${orderId}\n👤 @${username}\n\n${lines}\n\nСумма: ${fmt(sub)} BYN\n${finalDisc > 0 ? `Скидка: −${fmt(finalDisc)} BYN\n` : ''}Итого: ${fmt(total)} BYN\nОплата: ${payLabel}`;
 
-    let discLabelHuman = '';
-    if (discLabel === 'promo') discLabelHuman = `Промокод ${savedPromoCode} (${savedPromoPercent}%)`;
-    if (discLabel === 'referral') discLabelHuman = 'Реферальная скидка (20%)';
-    if (discLabel === 'loyalty') discLabelHuman = 'Скидка лояльности (20%)';
-    
-    let msg = '🛒 ЗАКАЗ TRAHAN ZIZHKA\n\n';
-    msg += `📅 ${dateStr} в ${timeStr}\n`;
-    msg += `👤 @${username}\n`;
-    if (user.id) msg += `🆔 TG ID: ${user.id}\n\n`;
-    msg += '📋 Товары:\n';
-    for (const it of orderItems) {
-      msg += `▪️ ${it.name}${it.flavor?` (${it.flavor})`:''}\n`;
-      msg += `   ${fmt(it.price)} BYN × ${it.qty} = ${fmt(it.price*it.qty)} BYN\n`;
-    }
-    msg += `\n💰 Сумма: ${fmt(sub)} BYN\n`;
-    if (finalDisc > 0 && discLabelHuman) msg += `🎟️ ${discLabelHuman}: −${fmt(finalDisc)} BYN\n`;
-    msg += `💜 Итого: ${fmt(total)} BYN\n\n`;
-    
-    if (savedPayMethod === 'cash') {
-      msg += `💵 Оплата: Наличными\n`;
-      msg += `🤲 Клиент даёт: ${fmt(savedCashAmount)} BYN\n`;
-      msg += `🔄 Сдача: ${fmt(Math.max(0, savedCashAmount - total))} BYN\n`;
-    } else {
-      msg += `💳 Оплата: Картой\n`;
-    }
-    msg += `\n✅ Подтверждаю!`;
-
-    const url = `https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`;
+    const url = `https://t.me/${MANAGER}?text=${encodeURIComponent(text)}`;
     try {
       if (tg?.openTelegramLink) tg.openTelegramLink(url);
-      else window.location.href = url;
+      else window.open(url, '_blank');
     } catch(e){ window.location.href = url; }
+
+    cart = {}; activePromo = null;
+    save(); updateCount(); updateCartUI();
+    closeConfirmOrder(); closeAll();
+    showToast('Заказ отправлен ✓');
   }
-
-  window.openCart = openCart;
-  window.openProfile = openProfile;
-  window.openPromos = openPromos;
-  window.openAdmin = openAdmin;
-  window.switchAdminTab = switchAdminTab;
-  window.closeAll = closeAll;
-  window.changeQty = changeQty;
-  window.rmItem = rmItem;
-  window.addFromModal = addFromModal;
-  window.closeModal = closeModal;
-  window.openConfirmOrder = openConfirmOrder;
-  window.closeConfirmOrder = closeConfirmOrder;
-  window.toggleConfirmBtn = toggleConfirmBtn;
   window.sendOrderToTG = sendOrderToTG;
-  window.applyPromo = applyPromo;
-  window.removePromo = removePromo;
-  window.confirmOrder = confirmOrder;
-  window.cancelOrder = cancelOrder;
-  window.shareReferral = shareReferral;
-  window.updateStockFromInput = updateStockFromInput;
-  window.editProduct = editProduct;
-  window.closeProductEditor = closeProductEditor;
-  window.saveProduct = saveProduct;
-  window.deleteProduct = deleteProduct;
-  window.migrateOldProducts = migrateOldProducts;
-  window.onCashInput = onCashInput;
 
+  // ===== Init =====
   load();
-  try {
-    const favRaw = safeGet('tz_favorites');
-    if (favRaw) favorites = new Set(JSON.parse(favRaw));
-  } catch(e){}
-  renderProducts();
+  try { favorites = new Set(JSON.parse(safeGet('tz_favorites') || '[]')); } catch(e){}
   updateCount();
-  updateCartUI();
-  initSupabase(async () => {
-    await loadProducts();
-    await loadStock();
-    await initUserAndReferral();
-
-    if (supabase && user.id){
-      try {
-        const { data: o } = await supabase.from('orders')
-          .select('*')
-          .eq('user_id', user.id)
-          .eq('status', 'confirmed')
-          .order('created_at', { ascending: false });
-        if (o) {
-          orders = o.map(x => ({
-            id: x.order_id, date: x.created_at, items: x.items,
-            total: Number(x.total), discount: Number(x.discount), status: x.status
-          }));
-          save();
-          updateCount();
-          updateCartUI();
-        }
-      } catch(e){ console.warn('[orders sync]', e); }
-    }
-
-    renderProducts();
+  renderProducts();
+  initSupabase(() => {
+    loadStock().then(() => { renderProducts(); });
+    initUserAndReferral();
   });
-
-  document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeAll(); closeModal(); closeConfirmOrder(); } });
-  console.log('%c🎨 Trahan Zizhka v30','font-size:16px;font-weight:bold;color:#c6ff2e');
 })();
 </script>
 </body>
