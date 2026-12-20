@@ -598,115 +598,179 @@ button,.filter,.add-btn,.fav-btn,.search-input,.sort-select{touch-action:manipul
     {min:49,icon:'🔱',name:'Легенда зоны',color:'#ffd700'},{min:50,icon:'👑',name:'ВОРОВСКОЙ БОГ',color:'#ff0000'}
   ];
 
-    let P = [    {id:615,name:"📱 VAPORESSO XROS 6 Pod Kit",price:85,cat:"pod",brand:"vaporesso",flavors:[
-      "Azure Flow",
-      "Scarlet Flow",
-      "Chrono White"
-    ],desc:"Под-система"},
-          {id:613,name:"📱 VAPORESSO XROS 6 MINI Pod Kit",price:65,cat:"pod",brand:"vaporesso",flavors:[
-      "Blue Denim",
-      "Black Denim",
-      "Leather pink"
-    ],desc:"Под-система"},
+    let P = [
+  // ===== ПОДЫ (pod) =====
+  // VAPORESSO
+  {id:615,name:"📱 VAPORESSO XROS 6 Pod Kit",price:85,cat:"pod",brand:"vaporesso",flavors:[
+    "Azure Flow",
+    "Scarlet Flow",
+    "Chrono White"
+  ],desc:"Под-система"},
+  {id:613,name:"📱 VAPORESSO XROS 6 MINI Pod Kit",price:65,cat:"pod",brand:"vaporesso",flavors:[
+    "Blue Denim",
+    "Black Denim",
+    "Leather pink"
+  ],desc:"Под-система"},
+  {id:607,name:"📱 VAPORESSO XROS 6 MINI",price:60,cat:"pod",brand:"vaporesso",isNew:true,isFeatured:true,flavors:["Plume pink","Plume white","Plume blue","Jelly orange","Jelly blue","Jelly green"],desc:"Под-система"},
+  {id:612,name:"📱 VAPORESSO XROS 6",price:80,cat:"pod",brand:"vaporesso",isNew:true,flavors:["Dreamy pink","Silk green","Slate black"],desc:"Под-система"},
 
-    
-    {id:607,name:"📱 VAPORESSO XROS 6 MINI",price:60,cat:"pod",brand:"vaporesso",isNew:true,isFeatured:true,flavors:["Plume pink","Plume white","Plume blue","Jelly orange","Jelly blue","Jelly green"],desc:"Под-система"},
-    {id:612,name:"📱 VAPORESSO XROS 6",price:80,cat:"pod",brand:"vaporesso",isNew:true,flavors:["Dreamy pink","Silk green","Slate black"],desc:"Под-система"},
-    {id:1,name:"💀 D.L.T.A ☠️",price:16,cat:"snus",brand:"D.L.T.A",flavors:["Adrenaline RUSH PEPSI 💙⚡","Adrenaline RUSH LIMITED EDITION ICE EFFECT 🔳🧊","Adrenaline RUSH 🤩⚡","Adrenaline VITAMIN POWER 🙃💪"],desc:"Снюс, 150 мг"},
-    {id:2,name:"💀 D.L.T.A XS ☠️",price:13,oldPrice:16,isSale:true,cat:"snus",brand:"D.L.T.A",flavors:["Микс ягод 🫐🍓","Зеленый виноград мята 🍇🌿"],desc:"Снюс, 150 мг"},
-    {id:129,name:"💀 Iceberg Strong",price:16,cat:"snus",brand:"iceberg",flavors:["Черная смородина 🫐","Виноград 🍇","Арбуз лайм 🍉🍋"],desc:"75 мг"},
-    {id:130,name:"💀 Iceberg Overkill",price:16,cat:"snus",brand:"iceberg",flavors:["Cherry riot 🍒💥","Citrus blast 🍋💥","Green rampage 🍏💥","Lime strike ⚡💥","Night crush 🖤💥","Polar fury 🧊💥"],desc:"200 мг"},
-    {id:131,name:"💀 Iceberg Ultra",price:16,cat:"snus",brand:"iceberg",flavors:["Жвачка тутти-фрутти 🍬🫧","Мультифрукт цитрус 🍊🍋","Аромат цветов 🌸","Мандарин 🍊"],desc:"150 мг"},
-    {id:303,name:"🔥 Iceberg Hardcore",price:16,cat:"snus",brand:"iceberg",flavors:["Ice shock 🧊💥","Dark bubble","Frozen pulse 🧊💥","Dark matter","Black fury"],desc:"150мг"},
-    {id:400,name:"⚡ GLITCH POUCHES 75 мг",price:16,cat:"snus",brand:"GLITCH",flavors:["Аромат ледяного арбуза","Аромат апельсиновой газировки","Аромат вишневой колы","Аромат ледяной груши","Аромат двойного яблока","Аромат ледяного лимона","Аромат жвачки с мятой","Аромат лимонной колы"],desc:"75 мг",image_url:"images/product400.jpg"},
-    {id:401,name:"⚡ GLITCH POUCHES 150 мг",price:16,cat:"snus",brand:"GLITCH",flavors:["Аромат апельсиновой газировки","Аромат ледяной груши","Аромат жвачки с мятой","Аромат вишневой колы","Аромат ледяного арбуза","Аромат лимонной колы","Аромат ледяного лимона","Аромат морозной вишни"],desc:"150 мг",image_url:"images/product400.jpg"},
-    {id:610,name:"💀 Kasta COVID",price:17,cat:"snus",brand:"kasta",isNew:true,flavors:["Ванильный диагноз с колой","Вирус мохито","Озноб-виноградный лимонад","ПЦР с малиновым пончиком","Штамм бабл гама и манго"],desc:"Снюс, 120 мг"},
-    {id:614,name:"💀 Kasta ANIME",price:17,cat:"snus",brand:"kasta",isNew:true,flavors:[
-      "Guy — земляника мята",
-      "Itachi — фанта мята",
-      "Minato — кумкват мята",
-      "Naruto — лимон мята"
-    ],desc:"Снюс, 120 мг"},
-      {id:500,name:"⚡ Кофеиновые паучи Iceberg",price:13,cat:"kofein",brand:"ICBERG",flavors:["Сладкая мята 🌿🍬","Энергетик ⚡","Мятный арбуз 🌿🍉","Зеленое яблоко 🍏"],desc:"Кофеиновые   "}, 
-      {id:8,name:"🧪 Bjorn Long 80mg",price:20,cat:"liquid",brand:"bjorn",flavors:[
-      "Виноград арбуз",
-      "Виноградный чупа чупс",
-      "Вишня Dr pepper",
-      "Киви яблоко",
-      "Клубника банан",
-      "Клюква апельсин",
-      "Малиновая газировка",
-      "Мандарин персик",
-      "Морс из лесных ягод",
-      "Мята спрайт",
-      "Фруктовый мармелад",
-      "Энергетик черника",
-      "Ягодная жвачка"
-    ],desc:"80mg, 30мл"},
-    {id:101,name:"🧪 Bjorn Тёмный Хор",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Кислое зеленое яблоко 🍏🍋","Кислый ягодный микс 🫐🍓🍋","Арбузный лед 🍉🧊","Арбуз мята 🍉🌿","Мятная жвачка 🌿🫧"],desc:"80 мг, 30мл"},
-    {id:102,name:"🧪 Bjorn Сон Призрака",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Ледяная клубника личи 🍓🧊","Манго со льдом 🥭🧊","Ананас манго 🍍🥭","Кислое яблоко 🍏","Яблоко персик 🍎🍑"],desc:"30мл"},
-    {id:108,name:"🧪 Bjorn Zloy V2.0",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Виноград мармелад маршмеллоу 🍇🍬🍡","Смородина малина яблоко 🫐🍓🍎","Ваниль вишня 🍦🍒","Яблоко виноград 🍎🍇","Мохито 🍋🌿🫧","Ягодный напиток 🫐🍓🥤","Энергетик монстер ⚡🖤"],desc:"60mg, 30мл"},
-    {id:118,name:"🧪 Bjorn Joker 🃏",price:20,cat:"liquid",brand:"bjorn",flavors:["Клубника банан 🍓🍌","Кола вишня 🥤🍒","Черника мята 🫐🌿","Энергетик ⚡","Вишня клюква 🍒🫐"],desc:"80 мг, 30мл"},
-    {id:601,name:"🧪 Bjorn Headshot",price:20,cat:"liquid",brand:"bjorn",isNew:true,flavors:["Банан с кислинкой","Гранат мандарин","Грейпфрут сибирские ягоды","Дыня клюква","Ежевика с кислинкой","Киви арбуз","Клубника с кислинкой","Малина клюква","Нектарин вишня","Черника брусника","Яблочный скитлс"],desc:"100 мг, 30мл"},
-    {id:111,name:"🧪 Anima Love Zombie",price:17,cat:"liquid",brand:"anima",flavors:["Яблоко виноград 🍎🍇","Клубничный леденец 🍓🍬","Клубника банан 🍓🍌","Малина с кислинкой 🍓","Арбузный Бабл гам 🍉🫧","Алоэ виноград 🌵🍇"],desc:"60mg, 30мл"},
-    {id:114,name:"🧪 Anima Love Sour",price:16,cat:"liquid",brand:"anima",flavors:["Кислая черника апельсин 🫐🍊🍋","Кислый зеленый виноград 🍇🍋","Дыня черника 🍈🫐","Кислые ягодные червячки 🪱🍋","Кислый скитлс 🍬🍋","Клубника банан 🍓🍌","Морс из диких ягод 🫐🍓","Смородиновый лимонад 🫐🍋","Энергетик малина ⚡🍓"],desc:"50mg, 30мл"},
-    {id:117,name:"🧪 Anima Love Killer",price:17,cat:"liquid",brand:"anima",flavors:["Арбузный смузи 🍉🥤","Банан клубника 🍌🍓","Виноград вишня 🍇🍒","Вишневая газировка 🍒🫧","Клубничный коктейль 🍓🍹","Чернично-малиновые червячки 🫐🍓🪱","Яблочный лимонад 🍎🍋","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
-    {id:119,name:"🧪 Anima Love Phobia",price:17,cat:"liquid",brand:"anima",flavors:["Вишневый скитлс 🍒🍬","Дикие ягоды 🫐🍓","Кислые ягодные червячки 🪱🍋","Клубнично-банановый фреш 🍓🍌🥤","Морс из домашних ягод 🫐🍓","Ред Булл малина ⚡🍓","Ред Булл со льдом ⚡🧊","Смородина лимонад 🫐🍋","Фруктовый скитлс 🍬🍊","Ягодный Ред Булл ⚡🫐"],desc:"70мг, 30мл"},
-    {id:133,name:"🧪 Anima Love",price:16,cat:"liquid",brand:"anima",flavors:["Вишневый сок","Кислые ягодные червячки","Кислый скитлс","Клубника банан","Ледяной виноград","Морозные лесные ягоды","Морозный ред булл","Морс из диких ягод","Энергетик малина","Энергетик ягоды"],desc:"50 мг, 30мл"},
-    {id:104,name:"🧪 Злая Монашка",price:18,cat:"liquid",brand:"злая монашка",flavors:["Энергетик арбуз ⚡🍉","Жвачка арбуз 🫧🍉","Пина колада 🍹🥥","Клубнично ежевичный морс 🍓🫐","Доктор Пеппер черешня 🥤🍒","Клубника личи 🍓🥭"],desc:"70mg, 30мл"},
-    {id:120,name:"🧪 Злая Монашка Ice",price:18,cat:"liquid",brand:"злая монашка",flavors:["Клубника арбуз лед 🍓🍉🧊","Морс из красных ягод лед 🍓🧊","Смородиновый мармелад лед 🫐🍬🧊"],desc:"70 мг, 30мл"},
-    {id:127,name:"🧪 Злая Монашка Buble",price:18,cat:"liquid",brand:"злая монашка",flavors:["Арбузная конфета 🍉🍬","Вишневый тик-так 🍒🍬","Кислый скитлс черешня 🍒🍬🍋","Клубничный бабл-гам 🍓🫧","Смородиновый холлс 🫐🍬","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
-    {id:124,name:"🧪 DUALL x Злая Монашка",price:18,cat:"liquid",brand:"duall, злая монашка",flavors:["Арбуз клубника 🍉🍓","Вишневый чупа-чупс 🍒🍭","Желейные мишки 🧸🍬","Кислая вишня малина 🍒🍓🍋","Кислая жвачка виноград 🍇🫧🍋","Кислая смородина виноград 🫐🍇🍋","Кислые ягоды 🫐🍓🍋","Кислый скитлс 🍬🍋"],desc:"70 мг, 30мл"},
-    {id:608,name:"🧪 Злая Монашка Lemonade",price:18,cat:"liquid",brand:"злая монашка",isNew:true,flavors:["Клубнично-вишневый лимонад 🍓🍒🍋","Вишневый швепс со скитлс 🍒🫧🍬","Компот из смородины и малины 🫐🍓","Компот из лесных ягод 🫐🍓","Мохито с виноградом 🍇🍋","Цитрусовый микс 🍊🍋","Тропический лимонад 🥭🍍","Арбузный фреш с мятой 🍉🌿","Вишневый лимонад с мятой 🍒🌿","Виноградный сок с лимоном 🍇🍋"],desc:"80 мг, 30мл"},
-    {id:609,name:"🧪 Злая Монашка Sweet",price:18,cat:"liquid",brand:"злая монашка",isNew:true,flavors:["Тик-так вишня мята 🍒🌿","REDBULL малина ⚡🍓","Клубника малина мята 🍓🌿","Дикие ягоды мята 🫐🍓🌿","Арбузный скитлс 🍉🍬","Мишки харибо с клубникой 🧸🍓","Клубника банан 🍓🍌","Смородина вишня черника 🫐🍒","Энергетик смородина ⚡🫐","Клубника арбуз 🍓🍉","Спрайт тропический микс 🥭🍍"],desc:"80 мг, 30мл"},
-    {id:105,name:"🧪 Злая Лабуба Energy",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"злая лабуба",flavors:["Флеш оригинал ⚡🔴","Адреналин оригинал ⚡💙","Драйв оригинал ⚡🟠","HQD с мишками 🧸🫧"],desc:"70mg, 30мл"},
-    {id:115,name:"🧪 Злая Лабуба Extra Hard",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"злая лабуба",flavors:["Мятная жвачка 🌿🫧","Фруктовые леденцы 🍬🍊"],desc:"70 мг, 30мл"},
-    {id:125,name:"🧪 Monster Hardcore",price:16,cat:"liquid",brand:"monster",flavors:["Смородиновый коктейль 🫐🥤","Фруктовый коктейль 🍓🥭🍍"],desc:"50 мг, 30мл"},
-    {id:126,name:"🧪 Monster Iceberg",price:16,cat:"liquid",brand:"monster",flavors:["Арбузный фреш 🍉🥤","Вишневый смузи 🍒🥤","Ледяные ягоды 🧊🫐🍓","Ментоловый спрайт 🌿🧊🫧","Клубничный коктейль 🍓🥤","Розовый лимонад 🌸🍋🥤","Смородиновый смузи 🫐🥤"],desc:"50 мг, 30мл"},
-    {id:128,name:"🧪 Самоубийца Danger",price:20,cat:"liquid",brand:"самоубийца",flavors:["Виноград смородина мята","Вишневый холлс","Вишня виноград","Зеленый скитлс","Земляничный спрайт","Классический энергетик","Мармеладный энергетик","Ягодная жвачка","Арбузно-дынный фреш","Кола лесные ягоды","Клубника ежевика мята","Энергетик персик"],desc:"100 мг, 30мл"},
-    {id:81,name:"🧪 Монашка Hotspot",price:18,cat:"liquid",brand:"hotspot , монашка",flavors:["Мармеладные червячки 🍬🪱","Ледяной энергетик ⚡🧊","Вишня ледяной лайм 🍒🧊🍋","Кислый ленточки вишня черника 🎀🍒🫐","Кислые клубничный чупа чупс 🍓🍭","Кислый скитлс малина ананас 🍬🍓🍍","Клубника лайм 🍓🍋","Манго черная смородина 🥭🫐","Морозные лесные ягоды 🧊🫐🍓"],desc:"30мл"},
-    {id:106,name:"🧪 Hotspot x Podonki 60 мг",price:15,cat:"liquid",brand:"hotspot , podonki",flavors:["Освежающий лимонад лайм мята 🍋🌿❄️","Холодное яблоко 🍎🧊","Холодный арбуз 🍉🧊"],desc:"60мг"},
-    {id:201,name:"🧪 Hotspot Don't Chew It 60 мг",price:14,cat:"liquid",brand:"hotspot",flavors:["Жвачка ледяная вишня 🫧🍒🧊","Жвачка маракуйя 🫧🥭"],desc:"60мг"},
-    {id:202,name:"🧪 Hotspot Dot 60 мг",price:14,cat:"liquid",brand:"hotspot",flavors:["Банан лайм 🍌🍋"],desc:"60мг"},
-    {id:107,name:"🧪 Podonki Inferno",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"podonki",flavors:["Вишня слива груша 🍒🍑🍐"],desc:"60mg, 30мл"},
-    {id:611,name:"🧪 PODONKI THE CREW",price:15,cat:"liquid",brand:"podonki",isNew:true,flavors:["Банан малина","Виноградная жвачка","Жвачка малина вишня","Клубничный мохито","Скитлс","Смородиновая жвачка","Энергетик с лесными ягодами"],desc:"70 мг"},
-    {id:122,name:"🧪 Rich",price:18,cat:"liquid",brand:"Rich",flavors:["Виноград черная смородина скитлс 🍇🫐🍬","Виноград чупа-чупс 🍭","Черничный энергетик ⚡🫐","Вишневые леденцы 🍒🍬","Вишня клубника 🍒🍓","Морозные лесные ягоды 🧊🫐🍓"],desc:"80 мг, 30мл"},
-    {id:123,name:"🧪 Catswill x Hotspot",price:17,cat:"liquid",brand:"catswill, hotspot",flavors:["Энергетик яблоко смородина малина ⚡🍎🫐🍓","Кислая мамба лесная земляника 🍋🫐🍓","Харибо тропические фрукты 🍬🥭🍍","Малиновый энергетик с клубникой ⚡🍓","Кислая клубника ананас 🍓🍍🍋","Кислая черная смородина 🫐🍋","Мармеладные червячки малина лайм 🪱🍓🍋"],desc:"70 мг, 30мл"},
-    {id:602,name:"🧪 ELF LIQ",price:17,cat:"liquid",brand:"ELF",isNew:true,flavors:["Арбуз вишня 🍉🍒","Виноград вишня 🍇🍒","Вишня кислая малина 🍒🍓🍋","Кисло-сладкий ягодный микс 🫐🍓🍋","Клубника банан 🍓🍌","Яркий ягодный вкус 🫐🍓"],desc:"50 мг, 30мл"},
-    {id:603,name:"🧪 PIXEL SOUR",price:15,cat:"liquid",brand:"PIXEL",isNew:true,flavors:["Клубника малина лайм 🍓🍓🍋","Лимонад малина арбуз 🍋🍓🍉","Малина апельсин 🍓🍊","Черная смородина 🫐","Ягодный морс 🫐🍓"],desc:"20 мг, 30мл"},
-    {id:604,name:"🧪 RICK & MORTY RUSSIA",price:15,cat:"liquid",brand:"RICK & MORTY",isNew:true,flavors:["Арбузная жвачка 🍉🫧","Вишневый чупа-чупс 🍒🍭","Земляничный мохито 🍓🍹","Клубника банан 🍓🍌","Мармеладные червячки 🍬🪱","Сибирские ягоды 🫐🍓","Смородина голубика 🫐","Фруктовый скитлс 🍬🍊","Черная смородина 🫐","Экзотический микс 🥭🍍","Ягодный морс 🫐🍓"],desc:"70 мг, 30мл"},
-    {id:606,name:"💨 HQD 5000 puffs",price:17,cat:"disposable",brand:"HQD",isNew:true,flavors:["Арбуз банан 🍉🍌","Жвачка кола лимон лайм 🫧🥤🍋","Малина кола 🍓🥤","Черника мята 🫐🌿","Черная смородина 🫐","Ягодный микс 🫐🍓"],desc:"5000 затяжек"},
-    {id:48,name:"🔧 Картридж Xros 0.4 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
-    {id:49,name:"🔧 Картридж Xros 0.6 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
-    {id:112,name:"🔧 Картридж Xros 0.8 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
-    {id:50,name:"🔧 Испаритель на Aegis 50-58 ват (Aegis B0)",price:13,cat:"consumables",brand:"geekvape",flavors:[],desc:"50-58 ват, 5 шт"},
-    {id:605,name:"🔧 Сменный картридж Aegis H45 (с испарителем)",price:20,cat:"consumables",brand:"geekvape",isNew:true,flavors:[],desc:"Оригинал, с испарителем"},
-    {id:98,name:"🔧 Испаритель на Pasito 50-65 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"50-65 ват"},
-    {id:99,name:"🔧 Испаритель на Pasito 70-90 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"70-90 ват"},
-    {id:121,name:"🔧 Испаритель Voopoo V.THRU 0.4 Ом",price:13,cat:"consumables",brand:"voopoo",flavors:[],desc:"0.4 Ом"},
-    {id:51,name:"🔧 Никобустер Salt (+20мг на 30 мл)",price:3,cat:"consumables",brand:"jord",flavors:[],desc:"Для миксовки"},
+  // ===== СНЮС (snus) =====
+  // D.L.T.A
+  {id:1,name:"💀 D.L.T.A ☠️",price:16,cat:"snus",brand:"D.L.T.A",flavors:["Adrenaline RUSH PEPSI 💙⚡","Adrenaline RUSH LIMITED EDITION ICE EFFECT 🔳🧊","Adrenaline RUSH 🤩⚡","Adrenaline VITAMIN POWER 🙃💪"],desc:"Снюс, 150 мг"},
+  {id:2,name:"💀 D.L.T.A XS ☠️",price:13,oldPrice:16,isSale:true,cat:"snus",brand:"D.L.T.A",flavors:["Микс ягод 🫐🍓","Зеленый виноград мята 🍇🌿"],desc:"Снюс, 150 мг"},
 
-    // ===== СИГАРЕТЫ (ТАБАК) =====
-    {id:801,name:"🚬 Marlboro Gold Selected",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"30 пачек (3 блока) · KING SIZE"},
-    {id:802,name:"🚬 Marlboro Premium Black",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"20 пачек (2 блока) · KING SIZE"},
-    {id:803,name:"🚬 Marlboro Classic",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"20 пачек (2 блока) · KING SIZE"},
-    {id:804,name:"🚬 Winston Red",price:10,cat:"tobacco",brand:"winston",flavors:[],desc:"30 пачек (3 блока) · KING SIZE"},
-    {id:805,name:"🚬 Winston Blue",price:10,cat:"tobacco",brand:"winston",flavors:[],desc:"10 пачек (1 блок) · Compact"},
-    {id:806,name:"🚬 Winston XS Xpression",price:10,cat:"tobacco",brand:"winston",flavors:["Капсула-ментол"],desc:"28 пачек (2,8 блока) · XS"},
-    {id:807,name:"🚬 Winston XS Impulse",price:10,cat:"tobacco",brand:"winston",flavors:["Капсула-ягодная"],desc:"49 пачек (4,9 блока) · XS"},
-    {id:808,name:"🚬 Parliament Diamond",price:10,cat:"tobacco",brand:"parliament",flavors:["Шоколад"],desc:"10 пачек (1 блок) · KING SIZE"},
-    {id:809,name:"🚬 Parliament Aqua Blue Artist",price:10,cat:"tobacco",brand:"parliament",flavors:[],desc:"10 пачек (1 блок) · compact"},
-    {id:810,name:"🚬 Camel Blue",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"4 пачки · compact"},
-    {id:811,name:"🚬 Camel Yellow",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"3 пачки · KING SIZE"},
-    {id:812,name:"🚬 Camel Black",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"10 пачек (1 блок) · KING SIZE"},
-    {id:813,name:"🚬 Camel Aroma Red",price:10,cat:"tobacco",brand:"camel",flavors:["Вишня"],desc:"5 пачек · compact"},
-    {id:814,name:"🚬 Camel Aroma Brown",price:10,cat:"tobacco",brand:"camel",flavors:["Шоколад"],desc:"8 пачек · compact"},
-    {id:815,name:"🚬 Milano Aroma Gate",price:10,cat:"tobacco",brand:"milano",flavors:["Черника + Ментол (2 капсулы)"],desc:"23 пачки (2,3 блока) · Nano"},
-    {id:816,name:"🚬 Milano Antarctica",price:10,cat:"tobacco",brand:"milano",flavors:["Ментол"],desc:"10 пачек · Nano"},
-    {id:817,name:"🚬 Richmond Chocolate",price:10,cat:"tobacco",brand:"richmond",flavors:["Шоколад"],desc:"7 пачек · compact"},
-    {id:818,name:"🚬 Richmond Cherry",price:10,cat:"tobacco",brand:"richmond",flavors:["Вишня"],desc:"5 пачек · compact"}
-  ];
+  // ICEBERG
+  {id:129,name:"💀 Iceberg Strong",price:16,cat:"snus",brand:"iceberg",flavors:["Черная смородина 🫐","Виноград 🍇","Арбуз лайм 🍉🍋"],desc:"75 мг"},
+  {id:130,name:"💀 Iceberg Overkill",price:16,cat:"snus",brand:"iceberg",flavors:["Cherry riot 🍒💥","Citrus blast 🍋💥","Green rampage 🍏💥","Lime strike ⚡💥","Night crush 🖤💥","Polar fury 🧊💥"],desc:"200 мг"},
+  {id:131,name:"💀 Iceberg Ultra",price:16,cat:"snus",brand:"iceberg",flavors:["Жвачка тутти-фрутти 🍬🫧","Мультифрукт цитрус 🍊🍋","Аромат цветов 🌸","Мандарин 🍊"],desc:"150 мг"},
+  {id:303,name:"🔥 Iceberg Hardcore",price:16,cat:"snus",brand:"iceberg",flavors:["Ice shock 🧊💥","Dark bubble","Frozen pulse 🧊💥","Dark matter","Black fury"],desc:"150мг"},
 
+  // GLITCH
+  {id:400,name:"⚡ GLITCH POUCHES 75 мг",price:16,cat:"snus",brand:"GLITCH",flavors:["Аромат ледяного арбуза","Аромат апельсиновой газировки","Аромат вишневой колы","Аромат ледяной груши","Аромат двойного яблока","Аромат ледяного лимона","Аромат жвачки с мятой","Аромат лимонной колы"],desc:"75 мг",image_url:"images/product400.jpg"},
+  {id:401,name:"⚡ GLITCH POUCHES 150 мг",price:16,cat:"snus",brand:"GLITCH",flavors:["Аромат апельсиновой газировки","Аромат ледяной груши","Аромат жвачки с мятой","Аромат вишневой колы","Аромат ледяного арбуза","Аромат лимонной колы","Аромат ледяного лимона","Аромат морозной вишни"],desc:"150 мг",image_url:"images/product400.jpg"},
+
+  // KASTA
+  {id:610,name:"💀 Kasta COVID",price:17,cat:"snus",brand:"kasta",isNew:true,flavors:["Ванильный диагноз с колой","Вирус мохито","Озноб-виноградный лимонад","ПЦР с малиновым пончиком","Штамм бабл гама и манго"],desc:"Снюс, 120 мг"},
+  {id:614,name:"💀 Kasta ANIME",price:17,cat:"snus",brand:"kasta",isNew:true,flavors:[
+    "Guy — земляника мята",
+    "Itachi — фанта мята",
+    "Minato — кумкват мята",
+    "Naruto — лимон мята"
+  ],desc:"Снюс, 120 мг"},
+
+  // ===== КОФЕИН (kofein) =====
+  // ICBERG
+  {id:500,name:"⚡ Кофеиновые паучи Iceberg",price:13,cat:"kofein",brand:"ICBERG",flavors:["Сладкая мята 🌿🍬","Энергетик ⚡","Мятный арбуз 🌿🍉","Зеленое яблоко 🍏"],desc:"Кофеиновые   "},
+
+  // ===== ЖИЖИ (liquid) =====
+  // BJORN
+  {id:8,name:"🧪 Bjorn Long 80mg",price:20,cat:"liquid",brand:"bjorn",flavors:[
+    "Виноград арбуз",
+    "Виноградный чупа чупс",
+    "Вишня Dr pepper",
+    "Киви яблоко",
+    "Клубника банан",
+    "Клюква апельсин",
+    "Малиновая газировка",
+    "Мандарин персик",
+    "Морс из лесных ягод",
+    "Мята спрайт",
+    "Фруктовый мармелад",
+    "Энергетик черника",
+    "Ягодная жвачка"
+  ],desc:"80mg, 30мл"},
+  {id:101,name:"🧪 Bjorn Тёмный Хор",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Кислое зеленое яблоко 🍏🍋","Кислый ягодный микс 🫐🍓🍋","Арбузный лед 🍉🧊","Арбуз мята 🍉🌿","Мятная жвачка 🌿🫧"],desc:"80 мг, 30мл"},
+  {id:102,name:"🧪 Bjorn Сон Призрака",price:16,oldPrice:20,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Ледяная клубника личи 🍓🧊","Манго со льдом 🥭🧊","Ананас манго 🍍🥭","Кислое яблоко 🍏","Яблоко персик 🍎🍑"],desc:"30мл"},
+  {id:108,name:"🧪 Bjorn Zloy V2.0",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"bjorn",flavors:["Виноград мармелад маршмеллоу 🍇🍬🍡","Смородина малина яблоко 🫐🍓🍎","Ваниль вишня 🍦🍒","Яблоко виноград 🍎🍇","Мохито 🍋🌿🫧","Ягодный напиток 🫐🍓🥤","Энергетик монстер ⚡🖤"],desc:"60mg, 30мл"},
+  {id:118,name:"🧪 Bjorn Joker 🃏",price:20,cat:"liquid",brand:"bjorn",flavors:["Клубника банан 🍓🍌","Кола вишня 🥤🍒","Черника мята 🫐🌿","Энергетик ⚡","Вишня клюква 🍒🫐"],desc:"80 мг, 30мл"},
+  {id:601,name:"🧪 Bjorn Headshot",price:20,cat:"liquid",brand:"bjorn",isNew:true,flavors:["Банан с кислинкой","Гранат мандарин","Грейпфрут сибирские ягоды","Дыня клюква","Ежевика с кислинкой","Киви арбуз","Клубника с кислинкой","Малина клюква","Нектарин вишня","Черника брусника","Яблочный скитлс"],desc:"100 мг, 30мл"},
+
+  // ANIMA
+  {id:111,name:"🧪 Anima Love Zombie",price:17,cat:"liquid",brand:"anima",flavors:["Яблоко виноград 🍎🍇","Клубничный леденец 🍓🍬","Клубника банан 🍓🍌","Малина с кислинкой 🍓","Арбузный Бабл гам 🍉🫧","Алоэ виноград 🌵🍇"],desc:"60mg, 30мл"},
+  {id:114,name:"🧪 Anima Love Sour",price:16,cat:"liquid",brand:"anima",flavors:["Кислая черника апельсин 🫐🍊🍋","Кислый зеленый виноград 🍇🍋","Дыня черника 🍈🫐","Кислые ягодные червячки 🪱🍋","Кислый скитлс 🍬🍋","Клубника банан 🍓🍌","Морс из диких ягод 🫐🍓","Смородиновый лимонад 🫐🍋","Энергетик малина ⚡🍓"],desc:"50mg, 30мл"},
+  {id:117,name:"🧪 Anima Love Killer",price:17,cat:"liquid",brand:"anima",flavors:["Арбузный смузи 🍉🥤","Банан клубника 🍌🍓","Виноград вишня 🍇🍒","Вишневая газировка 🍒🫧","Клубничный коктейль 🍓🍹","Чернично-малиновые червячки 🫐🍓🪱","Яблочный лимонад 🍎🍋","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
+  {id:119,name:"🧪 Anima Love Phobia",price:17,cat:"liquid",brand:"anima",flavors:["Вишневый скитлс 🍒🍬","Дикие ягоды 🫐🍓","Кислые ягодные червячки 🪱🍋","Клубнично-банановый фреш 🍓🍌🥤","Морс из домашних ягод 🫐🍓","Ред Булл малина ⚡🍓","Ред Булл со льдом ⚡🧊","Смородина лимонад 🫐🍋","Фруктовый скитлс 🍬🍊","Ягодный Ред Булл ⚡🫐"],desc:"70мг, 30мл"},
+  {id:133,name:"🧪 Anima Love",price:16,cat:"liquid",brand:"anima",flavors:["Вишневый сок","Кислые ягодные червячки","Кислый скитлс","Клубника банан","Ледяной виноград","Морозные лесные ягоды","Морозный ред булл","Морс из диких ягод","Энергетик малина","Энергетик ягоды"],desc:"50 мг, 30мл"},
+
+  // ЗЛАЯ МОНАШКА
+  {id:104,name:"🧪 Злая Монашка",price:18,cat:"liquid",brand:"злая монашка",flavors:["Энергетик арбуз ⚡🍉","Жвачка арбуз 🫧🍉","Пина колада 🍹🥥","Клубнично ежевичный морс 🍓🫐","Доктор Пеппер черешня 🥤🍒","Клубника личи 🍓🥭"],desc:"70mg, 30мл"},
+  {id:120,name:"🧪 Злая Монашка Ice",price:18,cat:"liquid",brand:"злая монашка",flavors:["Клубника арбуз лед 🍓🍉🧊","Морс из красных ягод лед 🍓🧊","Смородиновый мармелад лед 🫐🍬🧊"],desc:"70 мг, 30мл"},
+  {id:127,name:"🧪 Злая Монашка Buble",price:18,cat:"liquid",brand:"злая монашка",flavors:["Арбузная конфета 🍉🍬","Вишневый тик-так 🍒🍬","Кислый скитлс черешня 🍒🍬🍋","Клубничный бабл-гам 🍓🫧","Смородиновый холлс 🫐🍬","Ягодная жвачка 🫐🫧"],desc:"80 мг, 30мл"},
+  {id:124,name:"🧪 DUALL x Злая Монашка",price:18,cat:"liquid",brand:"duall, злая монашка",flavors:["Арбуз клубника 🍉🍓","Вишневый чупа-чупс 🍒🍭","Желейные мишки 🧸🍬","Кислая вишня малина 🍒🍓🍋","Кислая жвачка виноград 🍇🫧🍋","Кислая смородина виноград 🫐🍇🍋","Кислые ягоды 🫐🍓🍋","Кислый скитлс 🍬🍋"],desc:"70 мг, 30мл"},
+  {id:608,name:"🧪 Злая Монашка Lemonade",price:18,cat:"liquid",brand:"злая монашка",isNew:true,flavors:["Клубнично-вишневый лимонад 🍓🍒🍋","Вишневый швепс со скитлс 🍒🫧🍬","Компот из смородины и малины 🫐🍓","Компот из лесных ягод 🫐🍓","Мохито с виноградом 🍇🍋","Цитрусовый микс 🍊🍋","Тропический лимонад 🥭🍍","Арбузный фреш с мятой 🍉🌿","Вишневый лимонад с мятой 🍒🌿","Виноградный сок с лимоном 🍇🍋"],desc:"80 мг, 30мл"},
+  {id:609,name:"🧪 Злая Монашка Sweet",price:18,cat:"liquid",brand:"злая монашка",isNew:true,flavors:["Тик-так вишня мята 🍒🌿","REDBULL малина ⚡🍓","Клубника малина мята 🍓🌿","Дикие ягоды мята 🫐🍓🌿","Арбузный скитлс 🍉🍬","Мишки харибо с клубникой 🧸🍓","Клубника банан 🍓🍌","Смородина вишня черника 🫐🍒","Энергетик смородина ⚡🫐","Клубника арбуз 🍓🍉","Спрайт тропический микс 🥭🍍"],desc:"80 мг, 30мл"},
+
+  // ЗЛАЯ ЛАБУБА
+  {id:105,name:"🧪 Злая Лабуба Energy",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"злая лабуба",flavors:["Флеш оригинал ⚡🔴","Адреналин оригинал ⚡💙","Драйв оригинал ⚡🟠","HQD с мишками 🧸🫧"],desc:"70mg, 30мл"},
+  {id:115,name:"🧪 Злая Лабуба Extra Hard",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"злая лабуба",flavors:["Мятная жвачка 🌿🫧","Фруктовые леденцы 🍬🍊"],desc:"70 мг, 30мл"},
+
+  // MONSTER
+  {id:125,name:"🧪 Monster Hardcore",price:16,cat:"liquid",brand:"monster",flavors:["Смородиновый коктейль 🫐🥤","Фруктовый коктейль 🍓🥭🍍"],desc:"50 мг, 30мл"},
+  {id:126,name:"🧪 Monster Iceberg",price:16,cat:"liquid",brand:"monster",flavors:["Арбузный фреш 🍉🥤","Вишневый смузи 🍒🥤","Ледяные ягоды 🧊🫐🍓","Ментоловый спрайт 🌿🧊🫧","Клубничный коктейль 🍓🥤","Розовый лимонад 🌸🍋🥤","Смородиновый смузи 🫐🥤"],desc:"50 мг, 30мл"},
+
+  // САМОУБИЙЦА
+  {id:128,name:"🧪 Самоубийца Danger",price:20,cat:"liquid",brand:"самоубийца",flavors:["Виноград смородина мята","Вишневый холлс","Вишня виноград","Зеленый скитлс","Земляничный спрайт","Классический энергетик","Мармеладный энергетик","Ягодная жвачка","Арбузно-дынный фреш","Кола лесные ягоды","Клубника ежевика мята","Энергетик персик"],desc:"100 мг, 30мл"},
+
+  // HOTSPOT
+  {id:81,name:"🧪 Монашка Hotspot",price:18,cat:"liquid",brand:"hotspot , монашка",flavors:["Мармеладные червячки 🍬🪱","Ледяной энергетик ⚡🧊","Вишня ледяной лайм 🍒🧊🍋","Кислый ленточки вишня черника 🎀🍒🫐","Кислые клубничный чупа чупс 🍓🍭","Кислый скитлс малина ананас 🍬🍓🍍","Клубника лайм 🍓🍋","Манго черная смородина 🥭🫐","Морозные лесные ягоды 🧊🫐🍓"],desc:"30мл"},
+  {id:106,name:"🧪 Hotspot x Podonki 60 мг",price:15,cat:"liquid",brand:"hotspot , podonki",flavors:["Освежающий лимонад лайм мята 🍋🌿❄️","Холодное яблоко 🍎🧊","Холодный арбуз 🍉🧊"],desc:"60мг"},
+  {id:201,name:"🧪 Hotspot Don't Chew It 60 мг",price:14,cat:"liquid",brand:"hotspot",flavors:["Жвачка ледяная вишня 🫧🍒🧊","Жвачка маракуйя 🫧🥭"],desc:"60мг"},
+  {id:202,name:"🧪 Hotspot Dot 60 мг",price:14,cat:"liquid",brand:"hotspot",flavors:["Банан лайм 🍌🍋"],desc:"60мг"},
+
+  // PODONKI
+  {id:107,name:"🧪 Podonki Inferno",price:13,oldPrice:16,isSale:true,cat:"liquid",brand:"podonki",flavors:["Вишня слива груша 🍒🍑🍐"],desc:"60mg, 30мл"},
+  {id:611,name:"🧪 PODONKI THE CREW",price:15,cat:"liquid",brand:"podonki",isNew:true,flavors:["Банан малина","Виноградная жвачка","Жвачка малина вишня","Клубничный мохито","Скитлс","Смородиновая жвачка","Энергетик с лесными ягодами"],desc:"70 мг"},
+
+  // RICH
+  {id:122,name:"🧪 Rich",price:18,cat:"liquid",brand:"Rich",flavors:["Виноград черная смородина скитлс 🍇🫐🍬","Виноград чупа-чупс 🍭","Черничный энергетик ⚡🫐","Вишневые леденцы 🍒🍬","Вишня клубника 🍒🍓","Морозные лесные ягоды 🧊🫐🍓"],desc:"80 мг, 30мл"},
+
+  // CATSWILL / HOTSPOT
+  {id:123,name:"🧪 Catswill x Hotspot",price:17,cat:"liquid",brand:"catswill, hotspot",flavors:["Энергетик яблоко смородина малина ⚡🍎🫐🍓","Кислая мамба лесная земляника 🍋🫐🍓","Харибо тропические фрукты 🍬🥭🍍","Малиновый энергетик с клубникой ⚡🍓","Кислая клубника ананас 🍓🍍🍋","Кислая черная смородина 🫐🍋","Мармеладные червячки малина лайм 🪱🍓🍋"],desc:"70 мг, 30мл"},
+
+  // ELF
+  {id:602,name:"🧪 ELF LIQ",price:17,cat:"liquid",brand:"ELF",isNew:true,flavors:["Арбуз вишня 🍉🍒","Виноград вишня 🍇🍒","Вишня кислая малина 🍒🍓🍋","Кисло-сладкий ягодный микс 🫐🍓🍋","Клубника банан 🍓🍌","Яркий ягодный вкус 🫐🍓"],desc:"50 мг, 30мл"},
+
+  // PIXEL
+  {id:603,name:"🧪 PIXEL SOUR",price:15,cat:"liquid",brand:"PIXEL",isNew:true,flavors:["Клубника малина лайм 🍓🍓🍋","Лимонад малина арбуз 🍋🍓🍉","Малина апельсин 🍓🍊","Черная смородина 🫐","Ягодный морс 🫐🍓"],desc:"20 мг, 30мл"},
+
+  // RICK & MORTY
+  {id:604,name:"🧪 RICK & MORTY RUSSIA",price:15,cat:"liquid",brand:"RICK & MORTY",isNew:true,flavors:["Арбузная жвачка 🍉🫧","Вишневый чупа-чупс 🍒🍭","Земляничный мохито 🍓🍹","Клубника банан 🍓🍌","Мармеладные червячки 🍬🪱","Сибирские ягоды 🫐🍓","Смородина голубика 🫐","Фруктовый скитлс 🍬🍊","Черная смородина 🫐","Экзотический микс 🥭🍍","Ягодный морс 🫐🍓"],desc:"70 мг, 30мл"},
+
+  // ===== ОДНОРАЗКИ (disposable) =====
+  // HQD
+  {id:606,name:"💨 HQD 5000 puffs",price:17,cat:"disposable",brand:"HQD",isNew:true,flavors:["Арбуз банан 🍉🍌","Жвачка кола лимон лайм 🫧🥤🍋","Малина кола 🍓🥤","Черника мята 🫐🌿","Черная смородина 🫐","Ягодный микс 🫐🍓"],desc:"5000 затяжек"},
+
+  // ===== РАСХОДНИКИ (consumables) =====
+  // VAPORESSO
+  {id:48,name:"🔧 Картридж Xros 0.4 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
+  {id:49,name:"🔧 Картридж Xros 0.6 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
+  {id:112,name:"🔧 Картридж Xros 0.8 (3мл)",price:13,cat:"consumables",brand:"vaporesso",flavors:[],desc:"Оригинал, 3мл"},
+
+  // GEEKVAPE
+  {id:50,name:"🔧 Испаритель на Aegis 50-58 ват (Aegis B0)",price:13,cat:"consumables",brand:"geekvape",flavors:[],desc:"50-58 ват, 5 шт"},
+  {id:605,name:"🔧 Сменный картридж Aegis H45 (с испарителем)",price:20,cat:"consumables",brand:"geekvape",isNew:true,flavors:[],desc:"Оригинал, с испарителем"},
+
+  // SMOANT
+  {id:98,name:"🔧 Испаритель на Pasito 50-65 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"50-65 ват"},
+  {id:99,name:"🔧 Испаритель на Pasito 70-90 ват (Pasito/Knight)",price:12,cat:"consumables",brand:"smoant",flavors:[],desc:"70-90 ват"},
+
+  // VOOPOO
+  {id:121,name:"🔧 Испаритель Voopoo V.THRU 0.4 Ом",price:13,cat:"consumables",brand:"voopoo",flavors:[],desc:"0.4 Ом"},
+
+  // JORD
+  {id:51,name:"🔧 Никобустер Salt (+20мг на 30 мл)",price:3,cat:"consumables",brand:"jord",flavors:[],desc:"Для миксовки"},
+
+  // ===== СИГАРЕТЫ (tobacco) =====
+  // MARLBORO
+  {id:801,name:"🚬 Marlboro Gold Selected",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"30 пачек (3 блока) · KING SIZE"},
+  {id:802,name:"🚬 Marlboro Premium Black",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"20 пачек (2 блока) · KING SIZE"},
+  {id:803,name:"🚬 Marlboro Classic",price:10,cat:"tobacco",brand:"marlboro",flavors:[],desc:"20 пачек (2 блока) · KING SIZE"},
+
+  // WINSTON
+  {id:804,name:"🚬 Winston Red",price:10,cat:"tobacco",brand:"winston",flavors:[],desc:"30 пачек (3 блока) · KING SIZE"},
+  {id:805,name:"🚬 Winston Blue",price:10,cat:"tobacco",brand:"winston",flavors:[],desc:"10 пачек (1 блок) · Compact"},
+  {id:806,name:"🚬 Winston XS Xpression",price:10,cat:"tobacco",brand:"winston",flavors:["Капсула-ментол"],desc:"28 пачек (2,8 блока) · XS"},
+  {id:807,name:"🚬 Winston XS Impulse",price:10,cat:"tobacco",brand:"winston",flavors:["Капсула-ягодная"],desc:"49 пачек (4,9 блока) · XS"},
+
+  // PARLIAMENT
+  {id:808,name:"🚬 Parliament Diamond",price:10,cat:"tobacco",brand:"parliament",flavors:["Шоколад"],desc:"10 пачек (1 блок) · KING SIZE"},
+  {id:809,name:"🚬 Parliament Aqua Blue Artist",price:10,cat:"tobacco",brand:"parliament",flavors:[],desc:"10 пачек (1 блок) · compact"},
+
+  // CAMEL
+  {id:810,name:"🚬 Camel Blue",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"4 пачки · compact"},
+  {id:811,name:"🚬 Camel Yellow",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"3 пачки · KING SIZE"},
+  {id:812,name:"🚬 Camel Black",price:10,cat:"tobacco",brand:"camel",flavors:[],desc:"10 пачек (1 блок) · KING SIZE"},
+  {id:813,name:"🚬 Camel Aroma Red",price:10,cat:"tobacco",brand:"camel",flavors:["Вишня"],desc:"5 пачек · compact"},
+  {id:814,name:"🚬 Camel Aroma Brown",price:10,cat:"tobacco",brand:"camel",flavors:["Шоколад"],desc:"8 пачек · compact"},
+
+  // MILANO
+  {id:815,name:"🚬 Milano Aroma Gate",price:10,cat:"tobacco",brand:"milano",flavors:["Черника + Ментол (2 капсулы)"],desc:"23 пачки (2,3 блока) · Nano"},
+  {id:816,name:"🚬 Milano Antarctica",price:10,cat:"tobacco",brand:"milano",flavors:["Ментол"],desc:"10 пачек · Nano"},
+
+  // RICHMOND
+  {id:817,name:"🚬 Richmond Chocolate",price:10,cat:"tobacco",brand:"richmond",flavors:["Шоколад"],desc:"7 пачек · compact"},
+  {id:818,name:"🚬 Richmond Cherry",price:10,cat:"tobacco",brand:"richmond",flavors:["Вишня"],desc:"5 пачек · compact"}
+];
   const CAT_NAMES = {liquid:'Жидкость',disposable:'Одноразка',pod:'Под-система',snus:'Снюс',kofein:'Кофеин',consumables:'Расходник',tobacco:'Табак'};
 const CAT_EMOJI = {liquid:'💧',disposable:'💨',pod:'📱',snus:'🥫',kofein:'☕',consumables:'🔧',tobacco:'🚬'};
 
