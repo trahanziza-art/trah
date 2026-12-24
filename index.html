@@ -1626,14 +1626,16 @@ const CAT_EMOJI = {liquid:'💧',disposable:'💨',pod:'📱',snus:'🥫',kofein
     }
 
     if (!success) {
+      const now = new Date();
+      const isNY = now <= new Date('2026-12-31T23:59:59');
       const LOCAL_PROMOS = {
         'WELCOME2': 20, 'POSE20': 20, 'CLIENTA20': 20,
         'CLIENTB20': 20, 'VIP25': 25, 'SL1M4GUN': 20
       };
       if (LOCAL_PROMOS[code]) {
-        success = true;
-        percent = LOCAL_PROMOS[code];
-        console.log('[promo] used local fallback for', code);
+        success = true; percent = LOCAL_PROMOS[code];
+      } else if (code === 'NG20' && isNY) {
+        success = true; percent = 20;
       }
     }
 
